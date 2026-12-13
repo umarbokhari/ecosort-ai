@@ -6,6 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import Scan from "@/models/Scan";
 import ScanResultCard from "@/components/ScanResultCard";
+import DeleteScanButton from "@/components/DeleteScanButton";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -57,12 +58,15 @@ export default async function ScanDetailPage({ params }) {
           </Button>
         </Link>
 
-        <Link href="/scan">
-          <Button size="sm">
-            <Camera className="h-4 w-4" />
-            Scan Another Item
-          </Button>
-        </Link>
+        <div className="flex items-center gap-2">
+          <DeleteScanButton scanId={scan.id} />
+          <Link href="/scan">
+            <Button size="sm">
+              <Camera className="h-4 w-4" />
+              Scan Another Item
+            </Button>
+          </Link>
+        </div>
       </div>
 
       <ScanResultCard scan={scan} />
