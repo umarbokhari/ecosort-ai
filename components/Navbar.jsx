@@ -3,7 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Leaf, Menu, X, LogOut, Camera, History, BarChart3, Settings } from "lucide-react";
+import {
+  Leaf,
+  Menu,
+  X,
+  LogOut,
+  Camera,
+  History,
+  BarChart3,
+  Settings,
+  Languages,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getText } from "@/lib/i18n";
 
@@ -17,9 +27,26 @@ export default function Navbar({ user = null }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [switchingLang, setSwitchingLang] = useState(false);
 
   const lang = user?.preferredLanguage || "en";
   const t = getText(lang);
+
+  async function handleToggleLanguage() {
+    if (!user || switchingLang) return;
+    setSwitchingLang(true);
+    const nextLang = lang === "ur" ? "en" : "ur";
+    try {
+      await fetch("/api/auth/me", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: user.name, preferredLanguage: nextLang }),
+      });
+      router.refresh();
+    } finally {
+      setSwitchingLang(false);
+    }
+  }
 
   const navLinks = [
     { href: "/scan", label: t.nav.scan, icon: Camera },
@@ -77,11 +104,22 @@ export default function Navbar({ user = null }) {
                 );
               })}
               <Button
+                variant="outline"
+                size="sm"
+                onClick={handleToggleLanguage}
+                disabled={switchingLang}
+                className="ml-2"
+                title="Switch English / Urdu"
+              >
+                <Languages className="h-4 w-4" />
+                {lang === "ur" ? "EN" : "اردو"}
+              </Button>
+              <Button
                 variant="ghost"
                 size="sm"
                 onClick={handleLogout}
                 disabled={loggingOut}
-                className="ml-2 text-muted-foreground hover:text-destructive"
+                className="text-muted-foreground hover:text-destructive"
               >
                 <LogOut className="h-4 w-4" />
                 {t.nav.logout}
@@ -139,6 +177,15 @@ export default function Navbar({ user = null }) {
                   </Link>
                 );
               })}
+              <button
+                type="button"
+                onClick={handleToggleLanguage}
+                disabled={switchingLang}
+                className="mt-1 flex items-center gap-2 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-foreground hover:bg-muted"
+              >
+                <Languages className="h-4 w-4" />
+                {lang === "ur" ? "Switch to English" : "اردو میں تبدیل کریں"}
+              </button>
               <button
                 type="button"
                 onClick={handleLogout}

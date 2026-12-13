@@ -5,7 +5,9 @@ import { ArrowLeft, Camera } from "lucide-react";
 import { getCurrentUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import Scan from "@/models/Scan";
+import Feedback from "@/models/Feedback";
 import ScanResultCard from "@/components/ScanResultCard";
+import FeedbackBox from "@/components/FeedbackBox";
 import DeleteScanButton from "@/components/DeleteScanButton";
 import { Button } from "@/components/ui/button";
 
@@ -31,6 +33,19 @@ export default async function ScanDetailPage({ params }) {
   if (!scanDoc) {
     notFound();
   }
+
+  const feedbackDoc = await Feedback.findOne({
+    scanId: scanDoc._id,
+    userId: user.id,
+  }).lean();
+
+  const initialFeedback = feedbackDoc
+    ? {
+        wasCorrect: feedbackDoc.wasCorrect,
+        suggestedCategory: feedbackDoc.suggestedCategory || "",
+        comment: feedbackDoc.comment || "",
+      }
+    : null;
 
   const scan = {
     id: String(scanDoc._id),
@@ -70,6 +85,11 @@ export default async function ScanDetailPage({ params }) {
       </div>
 
       <ScanResultCard scan={scan} />
+      <FeedbackBox
+        scanId={scan.id}
+        language={scan.language}
+        initialFeedback={initialFeedback}
+      />
     </div>
   );
 }
