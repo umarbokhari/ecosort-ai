@@ -2,7 +2,7 @@
 
 **AI-powered waste sorting web app for Pakistan** — snap or upload a photo of any waste item to identify its category, get bin color & disposal advice in **English or Urdu**, save your scan history, and track your environmental impact.
 
-- **Live URL:** `https://<your-project>.vercel.app` *(replace with your live Vercel URL)*
+- **Live URL:** https://ecosort-ai-six-coral.vercel.app/
 - **GitHub Repository:** https://github.com/umarbokhari/ecosort-ai
 
 ---
@@ -99,8 +99,8 @@ Open http://localhost:3000.
 
 ## Test Account Credentials (for Evaluator)
 
-- **Email:** *(add a test account email after registering one on your live Vercel URL)*
-- **Password:** *(add test account password)*
+- **Email:** `testacc@gmail.com`
+- **Password:** `123412345`
 
 ---
 
