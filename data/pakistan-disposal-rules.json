@@ -1,0 +1,239 @@
+{
+  "version": "1.0.0",
+  "region": "Pakistan",
+  "description": "Local household and campus waste disposal rules for Pakistan (English & Urdu), aligned with municipal dry/wet segregation and informal kabaria recycling channels.",
+  "categories": {
+    "plastic": {
+      "id": "plastic",
+      "recyclable": true,
+      "binColor": "blue",
+      "en": {
+        "label": "Plastic",
+        "binName": "Blue Bin (Dry Recyclables)",
+        "recyclabilityLabel": "Recyclable",
+        "summary": "Clean rigid plastics like PET water bottles, shampoo bottles, and food tubs can be recycled across Pakistan.",
+        "steps": [
+          "Empty and quickly rinse the plastic item to remove liquids or food residue.",
+          "Crush bottles to save space and keep the cap screwed on if clean.",
+          "Place in the Blue dry-recyclables bin or keep separate for your local kabaria (scrap collector)."
+        ],
+        "localTip": "In Pakistan, PET bottles (code #1) and HDPE jugs (code #2) have high resale value at local kabaria shops and university recycling drives."
+      },
+      "ur": {
+        "label": "پلاسٹک",
+        "binName": "نیلا ڈبہ (ری سائیکل ہونے والا خشک کچرا)",
+        "recyclabilityLabel": "ری سائیکل ہو سکتا ہے",
+        "summary": "صاف سخت پلاسٹک جیسے پانی کی بوتلیں، شیمپو کی بوتلیں اور ڈبے پاکستان میں آسانی سے ری سائیکل ہو سکتے ہیں۔",
+        "steps": [
+          "پلاسٹک کی بوتل یا ڈبے کو خالی کر کے ہلکا سا دھو لیں تاکہ گندگی نہ رہے۔",
+          "جگہ بچانے کے لیے بوتل کو دبا کر چپٹا کر لیں۔",
+          "اسے نیلے ڈبے میں ڈالیں یا الگ جمع کر کے مقامی کباڑیے کو دے دیں۔"
+        ],
+        "localTip": "پاکستان میں پی ای ٹی (PET) بوتلیں اور سخت پلاسٹک کباڑیے اچھی قیمت پر خرید لیتے ہیں اور یہ براہِ راست ری سائیکلنگ فیکٹریوں تک پہنچ جاتے ہیں۔"
+      }
+    },
+    "paper": {
+      "id": "paper",
+      "recyclable": true,
+      "binColor": "yellow",
+      "en": {
+        "label": "Paper & Cardboard",
+        "binName": "Yellow / Blue Bin (Paper & Dry Recyclables)",
+        "recyclabilityLabel": "Recyclable",
+        "summary": "Dry paper, notebooks, newspapers, and cardboard boxes are widely recycled in Pakistan.",
+        "steps": [
+          "Make sure the paper or cardboard is clean and dry (greasy pizza boxes go to general waste).",
+          "Flatten cardboard cartons so they take less space.",
+          "Store in a dry bag or place in the paper recycling bin; sell bundles to a raddi/kabaria collector."
+        ],
+        "localTip": "Pakistani raddi (scrap paper) collectors accept old newspapers, exam notes, and clean cartons by weight — keep them dry to preserve recycling quality."
+      },
+      "ur": {
+        "label": "کاغذ اور گتہ",
+        "binName": "پیلا / نیلا ڈبہ (کاغذ اور خشک کچرا)",
+        "recyclabilityLabel": "ری سائیکل ہو سکتا ہے",
+        "summary": "خشک کاغذ، کاپیاں، اخبارات اور گتے کے ڈبے پاکستان میں بہت آسانی سے ری سائیکل ہوتے ہیں۔",
+        "steps": [
+          "یقینی بنائیں کہ کاغذ یا گتہ خشک اور صاف ہو (تیل لگا گتہ عام کچرے میں ڈالیں)۔",
+          "گتے کے ڈبوں کو تہہ کر کے چپٹا کر لیں۔",
+          "انہیں خشک جگہ پر جمع کریں یا ردی/کباڑیے کو دے دیں۔"
+        ],
+        "localTip": "پاکستان میں ردی فروش اخبارات، پرانی کاپیاں اور صاف گتے وزن کے حساب سے خریدتے ہیں؛ بس انہیں گیلا ہونے سے بچائیں۔"
+      }
+    },
+    "glass": {
+      "id": "glass",
+      "recyclable": true,
+      "binColor": "blue",
+      "en": {
+        "label": "Glass",
+        "binName": "Blue Bin (Glass & Dry Recyclables)",
+        "recyclabilityLabel": "Recyclable",
+        "summary": "Whole glass bottles and jars can be reused or recycled indefinitely without losing quality.",
+        "steps": [
+          "Empty and rinse glass bottles or jars; remove metal lids and recycle lids separately.",
+          "Do not mix broken glass with loose recyclables — wrap broken shards tightly in newspaper and label clearly.",
+          "Place intact glass in the recyclables bin or return deposit bottles to local grocery shops."
+        ],
+        "localTip": "Many cold-drink glass bottles in Pakistan are returnable at neighborhood kiryana stores; clean jars are also accepted by kabarias."
+      },
+      "ur": {
+        "label": "شیشہ",
+        "binName": "نیلا ڈبہ (شیشہ اور خشک کچرا)",
+        "recyclabilityLabel": "ری سائیکل ہو سکتا ہے",
+        "summary": "ثابت شیشے کی بوتلیں اور مرتبان بار بار استعمال اور ری سائیکل ہو سکتے ہیں۔",
+        "steps": [
+          "شیشے کی بوتل یا مرتبان کو خالی کر کے دھو لیں اور ڈھکن الگ کر لیں۔",
+          "اگر شیشہ ٹوٹا ہوا ہو تو اسے اخبار میں اچھی طرح لپیٹ کر محفوظ طریقے سے الگ رکھیں تاکہ صفائی عملے کو چوٹ نہ لگے۔",
+          "ثابت بوتلیں نیلے ڈبے میں ڈالیں یا قریبی دکان/کباڑیے کو واپس کریں۔"
+        ],
+        "localTip": "پاکستان میں کولڈ ڈرنک کی بہت سی شیشے کی بوتلیں کریانہ دکانوں پر واپس ہو جاتی ہیں اور صاف مرتبان دوبارہ استعمال کیے جا سکتے ہیں۔"
+      }
+    },
+    "metal": {
+      "id": "metal",
+      "recyclable": true,
+      "binColor": "blue",
+      "en": {
+        "label": "Metal",
+        "binName": "Blue Bin (Metal & Dry Recyclables)",
+        "recyclabilityLabel": "Recyclable",
+        "summary": "Aluminum beverage cans, tin food cans, and clean metal scraps are highly recyclable.",
+        "steps": [
+          "Rinse out any leftover drink or food from cans to prevent odors and pests.",
+          "Carefully push sharp tin lids inward or wrap sharp edges so handlers stay safe.",
+          "Place in the Blue recyclables bin or save for a local kabaria scrap buyer."
+        ],
+        "localTip": "Aluminum cans and steel tins are among the most valuable recyclables in Pakistan — recycling aluminum saves up to 95% of the energy needed to make new metal."
+      },
+      "ur": {
+        "label": "دھات (میٹل)",
+        "binName": "نیلا ڈبہ (دھات اور خشک کچرا)",
+        "recyclabilityLabel": "ری سائیکل ہو سکتا ہے",
+        "summary": "ایلومینیم کے کین، ٹن کے ڈبے اور صاف دھات آسانی سے ری سائیکل ہو جاتی ہیں۔",
+        "steps": [
+          "کین یا ٹن کے ڈبے کو پانی سے ہلکا سا دھو لیں تاکہ بدبو یا کیڑے نہ آئیں۔",
+          "تیز کناروں والے ڈھکن کو احتیاط سے اندر کی طرف موڑ دیں۔",
+          "نیلے ڈبے میں ڈالیں یا مقامی کباڑیے کو فروخت کر دیں۔"
+        ],
+        "localTip": "پاکستان میں ایلومینیم کین اور لوہے/ٹن کے ڈبوں کی ری سائیکلنگ بہت مؤثر ہے اور یہ قیمتی اسکریپ شمار ہوتے ہیں۔"
+      }
+    },
+    "organic": {
+      "id": "organic",
+      "recyclable": true,
+      "binColor": "green",
+      "en": {
+        "label": "Organic / Food Waste",
+        "binName": "Green Bin (Wet / Compostable Waste)",
+        "recyclabilityLabel": "Compostable",
+        "summary": "Fruit peels, vegetable scraps, tea leaves, and leftover food decompose naturally into rich compost.",
+        "steps": [
+          "Remove any plastic bags, stickers, or foil before discarding food waste.",
+          "Place wet organic waste into the Green bin or a home/campus compost bucket.",
+          "Keep wet waste separate from dry paper and plastic so recyclables stay clean."
+        ],
+        "localTip": "In Pakistani cities (LWMC, CDA, SSWMB), keeping wet kitchen waste separate from dry recyclables prevents contamination and allows home gardening compost."
+      },
+      "ur": {
+        "label": "نامیاتی / کھانے کا کچرا",
+        "binName": "سبز ڈبہ (گیلا کچرا / کھاد کے قابل)",
+        "recyclabilityLabel": "کھاد بن سکتی ہے",
+        "summary": "پھلوں اور سبزیوں کے چھلکے، چائے کی پتی اور بچا ہوا کھانا قدرتی طور پر کھاد میں تبدیل ہو سکتا ہے۔",
+        "steps": [
+          "کھانے کے کچرے سے پلاسٹک کی تھیلیاں یا ریپر الگ کر لیں۔",
+          "اسے سبز ڈبے میں ڈالیں یا گھر/باغیچے میں کھاد (کمپوسٹ) بنانے کے لیے استعمال کریں۔",
+          "گیلے کچرے کو ہمیشہ خشک کاغذ اور پلاسٹک سے الگ رکھیں۔"
+        ],
+        "localTip": "گیلے کچرے کو خشک کچرے سے الگ رکھنے سے ری سائیکل ہونے والی اشیاء خراب نہیں ہوتیں اور گھر کے پودوں کے لیے بہترین کھاد تیار ہو سکتی ہے۔"
+      }
+    },
+    "ewaste": {
+      "id": "ewaste",
+      "recyclable": true,
+      "binColor": "orange",
+      "en": {
+        "label": "E-Waste (Electronics)",
+        "binName": "Orange / E-Waste Drop-Off (Do NOT bin with regular trash)",
+        "recyclabilityLabel": "Special Recycling Required",
+        "summary": "Phones, chargers, cables, batteries, and broken electronics contain toxic metals and valuable components.",
+        "steps": [
+          "Never throw electronics or lithium batteries into regular household trash or burn them.",
+          "Wipe personal data from phones or storage devices before recycling.",
+          "Store safely in a dry box until you can hand it to an authorized e-waste collection point, university tech drive, or electronics repair market."
+        ],
+        "localTip": "In Pakistan, working spare parts can often be reused by local mobile/computer repair markets (e.g., Hall Road, Saddar, Blue Area), while dead batteries should go to dedicated e-waste drop-offs."
+      },
+      "ur": {
+        "label": "الیکٹرانک کچرا (ای ویسٹ)",
+        "binName": "نارنجی ڈبہ / ای ویسٹ کلیکشن سینٹر (عام کچرے میں نہ ڈالیں)",
+        "recyclabilityLabel": "مخصوص ری سائیکلنگ ضروری ہے",
+        "summary": "موبائل، چارجر، تاریں، بیٹریاں اور خراب الیکٹرانکس میں خطرناک دھاتیں ہوتی ہیں جنہیں عام کچرے میں نہیں پھینکنا چاہیے۔",
+        "steps": [
+          "الیکٹرانک اشیاء یا بیٹریوں کو کبھی عام کچرے میں نہ پھینکیں اور نہ جلائیں۔",
+          "موبائل یا میموری کارڈ دینے سے پہلے اپنا ذاتی ڈیٹا مکمل طور پر ڈیلیٹ کر لیں۔",
+          "انہیں خشک ڈبے میں محفوظ رکھیں اور کسی مستند ای ویسٹ کلیکشن سینٹر یا یونیورسٹی کی ری سائیکلنگ مہم میں جمع کروائیں۔"
+        ],
+        "localTip": "پاکستان میں بہت سے خراب آلات کے پرزے موبائل یا کمپیوٹر ریپئر مارکیٹ میں دوبارہ کام آ جاتے ہیں، لیکن خراب بیٹریوں کو ہمیشہ محفوظ کلیکشن پوائنٹ پر دیں۔"
+      }
+    },
+    "hazardous": {
+      "id": "hazardous",
+      "recyclable": false,
+      "binColor": "red",
+      "en": {
+        "label": "Hazardous Waste",
+        "binName": "Red Bin / Hazardous Disposal (Handle with Care)",
+        "recyclabilityLabel": "Not Recyclable — Hazardous",
+        "summary": "Expired medicines, chemical cleaners, paint cans, fluorescent bulbs, and medical sharps can harm people and groundwater.",
+        "steps": [
+          "Keep the item sealed in its original labeled container and away from children.",
+          "Never pour chemicals or expired liquid medicines down the sink or storm drain.",
+          "Use a Red hazardous/medical bin if available, or follow your local municipal/hospital take-back instructions."
+        ],
+        "localTip": "For syringes or medical sharps at home in Pakistan, seal them inside a hard puncture-proof plastic bottle before handing to municipal waste or a local clinic disposal box."
+      },
+      "ur": {
+        "label": "خطرناک کچرا",
+        "binName": "سرخ ڈبہ / خطرناک کچرے کا مخصوص ٹھکانہ (احتیاط کریں)",
+        "recyclabilityLabel": "ری سائیکل نہیں ہو سکتا — خطرناک",
+        "summary": "زائد المیعاد دوائیں، کیمیکل، پینٹ، انرجی سیور بلب اور طبی کچرا انسانوں اور زمینی پانی کے لیے نقصان دہ ہے۔",
+        "steps": [
+          "اسے اپنی اصل بند بوتل یا ڈبے میں محفوظ رکھیں اور بچوں کی پہنچ سے دور رکھیں۔",
+          "کیمیکل یا زائد المیعاد دوائیں کبھی سنک یا نالی میں نہ بہائیں۔",
+          "سرخ خطرناک کچرے کے ڈبے میں ڈالیں یا قریبی ہسپتال/بلدیاتی ہدایات پر عمل کریں۔"
+        ],
+        "localTip": "گھر میں استعمال شدہ سرنجوں یا تیز طبی آلات کو ہمیشہ کسی سخت پلاسٹک کی بوتل میں بند کر کے محفوظ طریقے سے تلف کریں تاکہ صفائی عملے کو نقصان نہ پہنچے۔"
+      }
+    },
+    "general": {
+      "id": "general",
+      "recyclable": false,
+      "binColor": "black",
+      "en": {
+        "label": "General Waste",
+        "binName": "Black / Grey Bin (General Non-Recyclable)",
+        "recyclabilityLabel": "Not Recyclable",
+        "summary": "Multi-layer chip packets, soiled tissues, diapers, and contaminated packaging cannot currently be recycled.",
+        "steps": [
+          "Place the item in the Black/Grey general waste bin.",
+          "Tie the trash bag securely so wind and stray animals do not scatter litter.",
+          "Where possible, reduce future waste by switching to reusable bottles, cloth bags, or containers."
+        ],
+        "localTip": "Multi-layer shiny snack wrappers (chips, biscuits) are rarely recycled in Pakistan — keep them out of recyclable bins so they don't contaminate clean plastic."
+      },
+      "ur": {
+        "label": "عام کچرا",
+        "binName": "کالا / سرمئی ڈبہ (عام ناقابلِ ری سائیکل کچرا)",
+        "recyclabilityLabel": "ری سائیکل نہیں ہو سکتا",
+        "summary": "چپس اور بسکٹ کے چمکدار ریپر، گندے ٹشو، ڈائپر اور ملی جلی پیکیجنگ فی الحال ری سائیکل نہیں ہو سکتیں۔",
+        "steps": [
+          "اسے کالے یا سرمئی عام کچرے کے ڈبے میں ڈالیں۔",
+          "کچرے کی تھیلی کو اچھی طرح باندھ دیں تاکہ کچرا بکھرے نہیں۔",
+          "ممکن ہو تو آئندہ کپڑے کے تھیلے اور دوبارہ استعمال ہونے والے برتن استعمال کر کے کچرا کم کریں۔"
+        ],
+        "localTip": "چپس اور بسکٹ کے ریپرز کو نیلے ری سائیکلنگ ڈبے میں نہ ڈالیں کیونکہ اس سے صاف پلاسٹک کی ری سائیکلنگ متاثر ہوتی ہے۔"
+      }
+    }
+  }
+}
