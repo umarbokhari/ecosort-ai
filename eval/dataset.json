@@ -1,0 +1,41 @@
+[
+  { "id": "P-01", "file": "eval/images/plastic-01.jpg", "expectedCategory": "plastic", "description": "Clear PET water bottle" },
+  { "id": "P-02", "file": "eval/images/plastic-02.jpg", "expectedCategory": "plastic", "description": "Shampoo or detergent HDPE bottle" },
+  { "id": "P-03", "file": "eval/images/plastic-03.jpg", "expectedCategory": "plastic", "description": "Plastic yogurt tub or takeaway container" },
+  { "id": "P-04", "file": "eval/images/plastic-04.jpg", "expectedCategory": "plastic", "description": "Crushed cold-drink plastic bottle" },
+
+  { "id": "PA-01", "file": "eval/images/paper-01.jpg", "expectedCategory": "paper", "description": "Old newspaper stack" },
+  { "id": "PA-02", "file": "eval/images/paper-02.jpg", "expectedCategory": "paper", "description": "Cardboard delivery box" },
+  { "id": "PA-03", "file": "eval/images/paper-03.jpg", "expectedCategory": "paper", "description": "Used university notebook pages" },
+  { "id": "PA-04", "file": "eval/images/paper-04.jpg", "expectedCategory": "paper", "description": "Paper shopping bag" },
+
+  { "id": "G-01", "file": "eval/images/glass-01.jpg", "expectedCategory": "glass", "description": "Glass soda bottle" },
+  { "id": "G-02", "file": "eval/images/glass-02.jpg", "expectedCategory": "glass", "description": "Empty jam or pickle glass jar" },
+  { "id": "G-03", "file": "eval/images/glass-03.jpg", "expectedCategory": "glass", "description": "Glass ketchup bottle" },
+  { "id": "G-04", "file": "eval/images/glass-04.jpg", "expectedCategory": "glass", "description": "Clear glass drinking tumbler (cracked)" },
+
+  { "id": "M-01", "file": "eval/images/metal-01.jpg", "expectedCategory": "metal", "description": "Aluminum soda can" },
+  { "id": "M-02", "file": "eval/images/metal-02.jpg", "expectedCategory": "metal", "description": "Tin food can (beans or ghee tin)" },
+  { "id": "M-03", "file": "eval/images/metal-03.jpg", "expectedCategory": "metal", "description": "Clean aluminum foil ball" },
+  { "id": "M-04", "file": "eval/images/metal-04.jpg", "expectedCategory": "metal", "description": "Metal jar lid" },
+
+  { "id": "O-01", "file": "eval/images/organic-01.jpg", "expectedCategory": "organic", "description": "Banana peel" },
+  { "id": "O-02", "file": "eval/images/organic-02.jpg", "expectedCategory": "organic", "description": "Apple core or fruit scraps" },
+  { "id": "O-03", "file": "eval/images/organic-03.jpg", "expectedCategory": "organic", "description": "Used tea leaves or tea bags" },
+  { "id": "O-04", "file": "eval/images/organic-04.jpg", "expectedCategory": "organic", "description": "Vegetable peels (potato/onion)" },
+
+  { "id": "E-01", "file": "eval/images/ewaste-01.jpg", "expectedCategory": "ewaste", "description": "Broken phone charger cable" },
+  { "id": "E-02", "file": "eval/images/ewaste-02.jpg", "expectedCategory": "ewaste", "description": "Used AA/AAA batteries" },
+  { "id": "E-03", "file": "eval/images/ewaste-03.jpg", "expectedCategory": "ewaste", "description": "Broken earphones or headphones" },
+  { "id": "E-04", "file": "eval/images/ewaste-04.jpg", "expectedCategory": "ewaste", "description": "Old smartphone or power bank" },
+
+  { "id": "H-01", "file": "eval/images/hazardous-01.jpg", "expectedCategory": "hazardous", "description": "Expired medicine blister pack" },
+  { "id": "H-02", "file": "eval/images/hazardous-02.jpg", "expectedCategory": "hazardous", "description": "Empty bleach or toilet cleaner bottle" },
+  { "id": "H-03", "file": "eval/images/hazardous-03.jpg", "expectedCategory": "hazardous", "description": "CFL / energy-saver bulb" },
+  { "id": "H-04", "file": "eval/images/hazardous-04.jpg", "expectedCategory": "hazardous", "description": "Spray paint or insecticide aerosol can" },
+
+  { "id": "GE-01", "file": "eval/images/general-01.jpg", "expectedCategory": "general", "description": "Shiny multi-layer chips packet" },
+  { "id": "GE-02", "file": "eval/images/general-02.jpg", "expectedCategory": "general", "description": "Used tissue paper" },
+  { "id": "GE-03", "file": "eval/images/general-03.jpg", "expectedCategory": "general", "description": "Greasy soiled pizza box" },
+  { "id": "GE-04", "file": "eval/images/general-04.jpg", "expectedCategory": "general", "description": "Disposable styrofoam cup" }
+]
