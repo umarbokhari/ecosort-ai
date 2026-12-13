@@ -51,7 +51,7 @@ Respond with ONLY valid JSON:
 }`;
 
 const apiKey = process.env.AI_API_KEY?.trim();
-const model = process.env.AI_MODEL?.trim() || "gemini-2.5-flash";
+const model = process.env.AI_MODEL?.trim() || "gemini-3.5-flash-lite";
 
 if (!apiKey) {
   console.error("ERROR: AI_API_KEY is missing. Add it to .env.local first.");
