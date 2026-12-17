@@ -1,5 +1,6 @@
 import { Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import GlobalPlanet from "@/components/GlobalPlanet";
 import { getSessionFromCookie } from "@/lib/auth";
 import "./globals.css";
 
@@ -25,7 +26,9 @@ export default async function RootLayout({ children }) {
       dir={isUrdu ? "rtl" : "ltr"}
       className={`${inter.variable} h-full antialiased dark`}
     >
-      <body className="space-backdrop min-h-full flex flex-col bg-background text-foreground">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        {/* Persistent 3D WebGL Earth behind every page (before & after sign-in) */}
+        <GlobalPlanet />
         <Navbar user={user} />
         <main className="relative z-10 flex-1">{children}</main>
       </body>

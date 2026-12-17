@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import PlanetCanvas from "@/components/PlanetCanvas";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -59,10 +58,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <>
-      <PlanetCanvas mode="ambient" />
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
-        <Card className="w-full border-[rgba(150,175,230,0.22)] bg-[rgba(12,18,38,0.72)]">
+    <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
+      <Card className="w-full border-[rgba(150,175,230,0.22)] bg-[rgba(12,18,38,0.72)]">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl border border-[#5df0a8]/25 bg-[#5df0a8]/12 text-[#5df0a8]">
               <span className="text-lg">▲</span>
@@ -149,14 +146,13 @@ export default function RegisterPage() {
             </form>
           </CardContent>
 
-          <CardFooter className="justify-center text-sm text-[#9aa6c4]">
-            Already have an account?{" "}
-            <Link href="/login" className="ml-1 font-semibold text-[#5df0a8] hover:underline">
-              Log in
-            </Link>
-          </CardFooter>
-        </Card>
-      </div>
-    </>
+        <CardFooter className="justify-center text-sm text-[#9aa6c4]">
+          Already have an account?{" "}
+          <Link href="/login" className="ml-1 font-semibold text-[#5df0a8] hover:underline">
+            Log in
+          </Link>
+        </CardFooter>
+      </Card>
+    </div>
   );
 }

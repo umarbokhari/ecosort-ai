@@ -4,7 +4,6 @@ import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import PlanetCanvas from "@/components/PlanetCanvas";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -129,19 +128,16 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <>
-      <PlanetCanvas mode="ambient" />
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
-        <Suspense
-          fallback={
-            <div className="w-full text-center text-sm text-[#9aa6c4]">
-              Loading...
-            </div>
-          }
-        >
-          <LoginForm />
-        </Suspense>
-      </div>
-    </>
+    <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
+      <Suspense
+        fallback={
+          <div className="w-full text-center text-sm text-[#9aa6c4]">
+            Loading...
+          </div>
+        }
+      >
+        <LoginForm />
+      </Suspense>
+    </div>
   );
 }

@@ -327,6 +327,34 @@ function buildLandMarkers(mesh, uRes, markerTimeRef) {
 
 export default function PlanetCanvas({ mode = "hero" }) {
   const canvasRef = useRef(null);
+  const modeRef = useRef(mode);
+  const lenisRef = useRef(null);
+
+  // Keep latest mode available inside the WebGL rAF loop without reloading the 3D scene
+  useEffect(() => {
+    modeRef.current = mode;
+  }, [mode]);
+
+  // Run Lenis smooth scroll only on the landing page ("hero" mode)
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (mode === "hero" && !prefersReducedMotion) {
+      const lenis = new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        touchMultiplier: 1.5,
+      });
+      lenisRef.current = lenis;
+      return () => {
+        lenis.destroy();
+        lenisRef.current = null;
+      };
+    }
+    return undefined;
+  }, [mode]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -339,16 +367,6 @@ export default function PlanetCanvas({ mode = "hero" }) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Optional Lenis smooth scroll on the landing page
-    let lenis = null;
-    if (mode === "hero" && !prefersReducedMotion) {
-      lenis = new Lenis({
-        duration: 1.15,
-        smoothWheel: true,
-        touchMultiplier: 1.5,
-      });
-    }
-
     const width = window.innerWidth;
     const height = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -358,9 +376,7 @@ export default function PlanetCanvas({ mode = "hero" }) {
     try {
       renderer = new THREE.WebGL1Renderer({ canvas, antialias: true });
     } catch {
-      return () => {
-        if (lenis) lenis.destroy();
-      };
+      return undefined;
     }
 
     renderer.setPixelRatio(dpr);
@@ -471,8 +487,9 @@ export default function PlanetCanvas({ mode = "hero" }) {
 
     // Scene hierarchy
     const worldGroup = new THREE.Group();
-    const initialY = mode === "hero" ? STOPS_Y[0].v : -2.2;
-    const initialS = mode === "hero" ? STOPS_S[0].v : 1.2;
+    const startsInHero = modeRef.current === "hero";
+    const initialY = startsInHero ? STOPS_Y[0].v : -1.1;
+    const initialS = startsInHero ? STOPS_S[0].v : 1.25;
     worldGroup.position.set(0, initialY, 0);
     worldGroup.scale.setScalar(initialS);
     scene.add(worldGroup);
@@ -699,7 +716,7 @@ export default function PlanetCanvas({ mode = "hero" }) {
 
     // Entry animation state
     let planetLoaded = false;
-    let entryElapsed = prefersReducedMotion || mode !== "hero" ? 999 : 0;
+    let entryElapsed = prefersReducedMotion ? 999 : 0;
     const ENTRY_DUR = 1.9;
     const ENTRY_START_Y = -6.5;
 
@@ -873,7 +890,7 @@ export default function PlanetCanvas({ mode = "hero" }) {
       if (disposed) return;
       rafId = requestAnimationFrame(animate);
 
-      if (lenis) lenis.raf(now);
+      if (lenisRef.current) lenisRef.current.raf(now);
 
       const dt = Math.min((now - lastTime) * 0.001, 0.05);
       lastTime = now;
@@ -884,7 +901,10 @@ export default function PlanetCanvas({ mode = "hero" }) {
       markerTime.value += dt;
       spinPhase += dt * CONFIG.spin;
 
-      if (mode === "hero") {
+      const isHero = modeRef.current === "hero";
+      const k = Math.min(1, dt * 3.2);
+
+      if (isHero) {
         const scrollRange = Math.max(
           1,
           document.documentElement.scrollHeight - window.innerHeight
@@ -897,33 +917,32 @@ export default function PlanetCanvas({ mode = "hero" }) {
         const targetY = sample(STOPS_Y, curP);
         const targetS = sample(STOPS_S, curP);
 
-        const k = Math.min(1, dt * 3.2);
         curX += (targetX - curX) * k;
         curY += (targetY - curY) * k;
         curS += (targetS - curS) * k;
-
-        let entryY = 0;
-        if (!prefersReducedMotion) {
-          if (!planetLoaded) {
-            entryY = ENTRY_START_Y;
-          } else if (entryElapsed < ENTRY_DUR) {
-            entryElapsed += dt;
-            const t = clamp(entryElapsed / ENTRY_DUR, 0, 1);
-            const eased = 1 - Math.pow(1 - t, 3);
-            entryY = ENTRY_START_Y * (1 - eased);
-          }
-        }
-
-        worldGroup.position.set(curX, curY + entryY, 0);
-        worldGroup.scale.setScalar(curS);
-        planetGroup.rotation.y =
-          CONFIG.initRotation + spinPhase + curP * Math.PI * 1.6;
       } else {
-        // Calm ambient spinning globe for auth pages
-        worldGroup.position.set(0, -2.2, 0);
-        worldGroup.scale.setScalar(1.2);
-        planetGroup.rotation.y = CONFIG.initRotation + spinPhase;
+        // Smoothly glide into calm ambient Earth position behind logged-in pages
+        curX += (0 - curX) * k;
+        curY += (-1.1 - curY) * k;
+        curS += (1.25 - curS) * k;
       }
+
+      let entryY = 0;
+      if (!prefersReducedMotion) {
+        if (!planetLoaded) {
+          entryY = ENTRY_START_Y;
+        } else if (entryElapsed < ENTRY_DUR) {
+          entryElapsed += dt;
+          const t = clamp(entryElapsed / ENTRY_DUR, 0, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          entryY = ENTRY_START_Y * (1 - eased);
+        }
+      }
+
+      worldGroup.position.set(curX, curY + entryY, 0);
+      worldGroup.scale.setScalar(curS);
+      planetGroup.rotation.y =
+        CONFIG.initRotation + spinPhase + (isHero ? curP * Math.PI * 1.6 : 0);
 
       // Spin cloud shells
       for (const c of cloudMeshes) {
@@ -938,8 +957,12 @@ export default function PlanetCanvas({ mode = "hero" }) {
       // Render 3-composer pipeline in exact layer order
       camera.layers.set(LAYERS.TORUS_SCENE);
       torusComposer.render();
+      finalPass.uniforms.torusTexture.value = torusComposer.readBuffer.texture;
+
       camera.layers.set(LAYERS.BLOOM_SCENE);
       bloomComposer.render();
+      finalPass.uniforms.bloomTexture.value = bloomComposer.readBuffer.texture;
+
       camera.layers.set(LAYERS.ENTIRE_SCENE);
       finalComposer.render();
     }
@@ -950,12 +973,11 @@ export default function PlanetCanvas({ mode = "hero" }) {
       disposed = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", handleResize);
-      if (lenis) lenis.destroy();
       controls.dispose();
       dracoLoader.dispose();
       renderer.dispose();
     };
-  }, [mode]);
+  }, []);
 
   return <canvas ref={canvasRef} className="planet-canvas" aria-hidden="true" />;
 }

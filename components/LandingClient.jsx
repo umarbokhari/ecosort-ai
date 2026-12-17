@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import PlanetCanvas from "@/components/PlanetCanvas";
 import { Button } from "@/components/ui/button";
 import { UI_TEXT } from "@/lib/i18n";
 
@@ -180,10 +179,7 @@ export default function LandingClient({ isLoggedIn = false }) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <>
-      <PlanetCanvas mode="hero" />
-
-      <div className="ascend-page" id="top">
+    <div className="ascend-page" id="top">
         {/* ==================== SECTION 1: HERO ==================== */}
         <section className="ascend-hero">
           <div className="mx-auto flex flex-1 max-w-[1180px] flex-col items-center justify-center px-6 text-center -translate-y-[6vh] sm:-translate-y-[9vh]">
@@ -535,6 +531,5 @@ export default function LandingClient({ isLoggedIn = false }) {
           </p>
         </section>
       </div>
-    </>
   );
 }
