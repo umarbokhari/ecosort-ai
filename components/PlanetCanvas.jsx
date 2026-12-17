@@ -488,8 +488,8 @@ export default function PlanetCanvas({ mode = "hero" }) {
     // Scene hierarchy
     const worldGroup = new THREE.Group();
     const startsInHero = modeRef.current === "hero";
-    const initialY = startsInHero ? STOPS_Y[0].v : -1.1;
-    const initialS = startsInHero ? STOPS_S[0].v : 1.25;
+    const initialY = startsInHero ? STOPS_Y[0].v : -3.9;
+    const initialS = startsInHero ? STOPS_S[0].v : 1.85;
     worldGroup.position.set(0, initialY, 0);
     worldGroup.scale.setScalar(initialS);
     scene.add(worldGroup);
@@ -504,10 +504,13 @@ export default function PlanetCanvas({ mode = "hero" }) {
     cloudGroup.visible = false;
     worldGroup.add(cloudGroup);
 
-    // Atmosphere halo billboard plane (BLOOM_SCENE)
+    // Atmosphere halo billboard plane:
+    // Rendered on ENTIRE_SCENE with depthTest:true so the opaque Earth occludes
+    // the center and only the soft blue atmospheric corona glows around the limb.
     const glowMat = new THREE.ShaderMaterial({
       transparent: true,
       side: THREE.DoubleSide,
+      depthTest: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       uniforms: {
@@ -526,7 +529,8 @@ export default function PlanetCanvas({ mode = "hero" }) {
     });
     const glowMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), glowMat);
     glowMesh.scale.setScalar(CONFIG.planetRadius * 2.3);
-    glowMesh.layers.set(LAYERS.BLOOM_SCENE);
+    glowMesh.renderOrder = 1;
+    glowMesh.layers.set(LAYERS.ENTIRE_SCENE);
     worldGroup.add(glowMesh);
 
     // Shared shader time uniforms
@@ -839,6 +843,7 @@ export default function PlanetCanvas({ mode = "hero" }) {
                 );
             };
             planetMesh.material = mat;
+            planetMesh.renderOrder = -1;
             planetMesh.layers.set(LAYERS.ENTIRE_SCENE);
             planetGroup.add(planetMesh);
 
@@ -921,10 +926,10 @@ export default function PlanetCanvas({ mode = "hero" }) {
         curY += (targetY - curY) * k;
         curS += (targetS - curS) * k;
       } else {
-        // Smoothly glide into calm ambient Earth position behind logged-in pages
+        // Low-horizon Earth framing matching the home hero aesthetic behind app pages
         curX += (0 - curX) * k;
-        curY += (-1.1 - curY) * k;
-        curS += (1.25 - curS) * k;
+        curY += (-3.9 - curY) * k;
+        curS += (1.85 - curS) * k;
       }
 
       let entryY = 0;
