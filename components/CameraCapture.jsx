@@ -158,7 +158,7 @@ export default function CameraCapture({ previewUrl, onFileSelect, onClear, disab
         </div>
       ) : (
         /* Mode 3: Empty Picker Box */
-        <div className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border bg-muted/30 px-4 py-10 text-center">
+        <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[rgba(150,175,230,0.22)] bg-[rgba(6,10,24,0.55)] px-4 py-10 text-center">
           <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-secondary text-primary">
             <Camera className="h-6 w-6" />
           </div>

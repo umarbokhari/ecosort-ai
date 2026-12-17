@@ -123,14 +123,14 @@ export default function ScanResultCard({ scan }) {
 
       {/* Pakistan local tip */}
       {(scan.advice?.localTip || rule.localTip) && (
-        <Card className="border-emerald-200 bg-emerald-50/60">
+        <Card className="border-[#5df0a8]/25 bg-[#5df0a8]/[0.08]">
           <CardContent className="flex items-start gap-3 pt-5">
-            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+            <Lightbulb className="mt-0.5 h-5 w-5 shrink-0 text-[#5df0a8]" />
             <div>
-              <p className="text-sm font-semibold text-emerald-950">
+              <p className="text-sm font-semibold text-[#5df0a8]">
                 {isUrdu ? "پاکستان کے لیے مقامی مشورہ" : "Local Pakistan Tip"}
               </p>
-              <p className="mt-1 text-sm leading-relaxed text-emerald-900">
+              <p className="mt-1 text-sm leading-relaxed text-[#d8ffec]">
                 {scan.advice?.localTip || rule.localTip}
               </p>
             </div>

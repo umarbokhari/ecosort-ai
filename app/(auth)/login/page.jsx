@@ -3,7 +3,8 @@
 import { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Leaf, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import PlanetCanvas from "@/components/PlanetCanvas";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,7 +45,6 @@ function LoginForm() {
         return;
       }
 
-      // Safely honour ?next=/some-internal-path, preventing open redirects
       const nextParam = searchParams.get("next");
       const safeNext =
         nextParam && nextParam.startsWith("/") && !nextParam.startsWith("//")
@@ -61,14 +61,14 @@ function LoginForm() {
   }
 
   return (
-    <Card className="w-full">
+    <Card className="w-full border-[rgba(150,175,230,0.22)] bg-[rgba(12,18,38,0.72)]">
       <CardHeader className="text-center">
-        <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-          <Leaf className="h-6 w-6" />
+        <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl border border-[#5df0a8]/25 bg-[#5df0a8]/12 text-[#5df0a8]">
+          <span className="text-lg">▲</span>
         </div>
         <CardTitle className="text-2xl">Welcome back</CardTitle>
         <CardDescription>
-          Log in to scan waste items and view your sorting history.
+          Log in to scan waste items and track your sorting impact.
         </CardDescription>
       </CardHeader>
 
@@ -104,7 +104,7 @@ function LoginForm() {
             />
           </div>
 
-          <Button type="submit" className="w-full" disabled={submitting}>
+          <Button type="submit" size="lg" className="w-full" disabled={submitting}>
             {submitting ? (
               <>
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -117,9 +117,9 @@ function LoginForm() {
         </form>
       </CardContent>
 
-      <CardFooter className="justify-center text-sm text-muted-foreground">
+      <CardFooter className="justify-center text-sm text-[#9aa6c4]">
         Don&apos;t have an account yet?{" "}
-        <Link href="/register" className="ml-1 font-medium text-primary hover:underline">
+        <Link href="/register" className="ml-1 font-semibold text-[#5df0a8] hover:underline">
           Create one
         </Link>
       </CardFooter>
@@ -129,10 +129,19 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-9rem)] max-w-md items-center px-4 py-10">
-      <Suspense fallback={<div className="w-full text-center text-sm text-muted-foreground">Loading...</div>}>
-        <LoginForm />
-      </Suspense>
-    </div>
+    <>
+      <PlanetCanvas mode="ambient" />
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
+        <Suspense
+          fallback={
+            <div className="w-full text-center text-sm text-[#9aa6c4]">
+              Loading...
+            </div>
+          }
+        >
+          <LoginForm />
+        </Suspense>
+      </div>
+    </>
   );
 }
