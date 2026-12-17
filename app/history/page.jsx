@@ -158,16 +158,16 @@ export default function HistoryPage() {
       {/* Search & Category Filter */}
       <form
         onSubmit={handleSearchSubmit}
-        className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row"
+        className="flex flex-col gap-3 rounded-[18px] border border-[rgba(150,175,230,0.14)] bg-[rgba(12,18,38,0.62)] p-4 backdrop-blur-xl sm:flex-row"
       >
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7796]" />
           <Input
             type="text"
             placeholder="Search by item name (e.g. bottle, peel)..."
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
-            className="pl-9"
+            className="pl-10"
           />
         </div>
 
@@ -175,7 +175,7 @@ export default function HistoryPage() {
           aria-label="Filter by waste category"
           value={category}
           onChange={(e) => handleCategoryChange(e.target.value)}
-          className="flex h-10 rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:w-52"
+          className="flex h-11 rounded-xl border border-[rgba(150,175,230,0.2)] bg-[rgba(6,10,24,0.75)] px-3.5 py-2 text-sm text-[#f3f6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5df0a8]/70 sm:w-52"
         >
           <option value="">All Categories</option>
           {CATEGORIES.map((cat) => (

@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Clean alert banner for error messages, success messages, and disclaimers.
+ * Dark-glass alert banner for errors, warnings, success messages, and disclaimers.
  */
 const variantStyles = {
-  info: "border-emerald-200 bg-emerald-50 text-emerald-950",
-  error: "border-red-200 bg-red-50 text-red-900",
-  warning: "border-amber-200 bg-amber-50 text-amber-950",
-  success: "border-green-200 bg-green-50 text-green-900",
+  info: "border-[#5df0a8]/25 bg-[#5df0a8]/10 text-[#d8ffec]",
+  error: "border-red-500/35 bg-red-500/12 text-red-200",
+  warning: "border-amber-400/35 bg-amber-400/12 text-amber-100",
+  success: "border-emerald-400/35 bg-emerald-500/15 text-emerald-200",
 };
 
 export function Alert({ variant = "info", className, children, ...props }) {
@@ -15,7 +15,7 @@ export function Alert({ variant = "info", className, children, ...props }) {
     <div
       role="alert"
       className={cn(
-        "rounded-lg border px-4 py-3 text-sm leading-relaxed",
+        "rounded-xl border px-4 py-3 text-sm leading-relaxed backdrop-blur-md",
         variantStyles[variant] || variantStyles.info,
         className
       )}

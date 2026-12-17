@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Leaf, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
+import PlanetCanvas from "@/components/PlanetCanvas";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,8 +19,7 @@ import {
 } from "@/components/ui/card";
 
 /**
- * Registration page (/register)
- * Sends validated form data to POST /api/auth/register and redirects to /dashboard.
+ * Registration page (/register) with ambient 3D Earth glassmorphism backdrop.
  */
 export default function RegisterPage() {
   const router = useRouter();
@@ -59,101 +59,104 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-9rem)] max-w-md items-center px-4 py-10">
-      <Card className="w-full">
-        <CardHeader className="text-center">
-          <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-            <Leaf className="h-6 w-6" />
-          </div>
-          <CardTitle className="text-2xl">Create your EcoSort AI account</CardTitle>
-          <CardDescription>
-            Save your waste scans, get Urdu or English advice, and track your impact.
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            {error && <Alert variant="error">{error}</Alert>}
-
-            <div className="space-y-1.5">
-              <Label htmlFor="name">Full Name</Label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                required
-                minLength={2}
-                maxLength={60}
-                placeholder="e.g. Ayesha Khan"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                disabled={submitting}
-              />
+    <>
+      <PlanetCanvas mode="ambient" />
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-10">
+        <Card className="w-full border-[rgba(150,175,230,0.22)] bg-[rgba(12,18,38,0.72)]">
+          <CardHeader className="text-center">
+            <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl border border-[#5df0a8]/25 bg-[#5df0a8]/12 text-[#5df0a8]">
+              <span className="text-lg">▲</span>
             </div>
+            <CardTitle className="text-2xl">Create your account</CardTitle>
+            <CardDescription>
+              Save your waste scans, get Urdu or English advice, and track your impact.
+            </CardDescription>
+          </CardHeader>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                required
-                placeholder="you@example.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={submitting}
-              />
-            </div>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {error && <Alert variant="error">{error}</Alert>}
 
-            <div className="space-y-1.5">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                name="password"
-                type="password"
-                required
-                minLength={8}
-                placeholder="At least 8 characters"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={submitting}
-              />
-            </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="name">Full Name</Label>
+                <Input
+                  id="name"
+                  name="name"
+                  type="text"
+                  required
+                  minLength={2}
+                  maxLength={60}
+                  placeholder="e.g. Ayesha Khan"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  disabled={submitting}
+                />
+              </div>
 
-            <div className="space-y-1.5">
-              <Label htmlFor="preferredLanguage">Preferred Advice Language</Label>
-              <select
-                id="preferredLanguage"
-                value={preferredLanguage}
-                onChange={(e) => setPreferredLanguage(e.target.value)}
-                disabled={submitting}
-                className="flex h-10 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="en">English</option>
-                <option value="ur">Urdu (اردو)</option>
-              </select>
-            </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Email Address</Label>
+                <Input
+                  id="email"
+                  name="email"
+                  type="email"
+                  required
+                  placeholder="you@example.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  disabled={submitting}
+                />
+              </div>
 
-            <Button type="submit" className="w-full" disabled={submitting}>
-              {submitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Creating account...
-                </>
-              ) : (
-                "Create Account"
-              )}
-            </Button>
-          </form>
-        </CardContent>
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minLength={8}
+                  placeholder="At least 8 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  disabled={submitting}
+                />
+              </div>
 
-        <CardFooter className="justify-center text-sm text-muted-foreground">
-          Already have an account?{" "}
-          <Link href="/login" className="ml-1 font-medium text-primary hover:underline">
-            Log in
-          </Link>
-        </CardFooter>
-      </Card>
-    </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="preferredLanguage">Preferred Advice Language</Label>
+                <select
+                  id="preferredLanguage"
+                  value={preferredLanguage}
+                  onChange={(e) => setPreferredLanguage(e.target.value)}
+                  disabled={submitting}
+                  className="flex h-11 w-full rounded-xl border border-[rgba(150,175,230,0.2)] bg-[rgba(6,10,24,0.75)] px-3.5 py-2 text-sm text-[#f3f6ff] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#5df0a8]/70"
+                >
+                  <option value="en">English</option>
+                  <option value="ur">Urdu (اردو)</option>
+                </select>
+              </div>
+
+              <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Creating account...
+                  </>
+                ) : (
+                  "Create Account"
+                )}
+              </Button>
+            </form>
+          </CardContent>
+
+          <CardFooter className="justify-center text-sm text-[#9aa6c4]">
+            Already have an account?{" "}
+            <Link href="/login" className="ml-1 font-semibold text-[#5df0a8] hover:underline">
+              Log in
+            </Link>
+          </CardFooter>
+        </Card>
+      </div>
+    </>
   );
 }

@@ -192,18 +192,25 @@ export default function DashboardCharts() {
                 data={stats.byCategory}
                 margin={{ top: 8, right: 12, left: -16, bottom: 20 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2ebe6" />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(150,175,230,0.12)" />
                 <XAxis
                   dataKey="label"
-                  tick={{ fontSize: 11, fill: "#52635a" }}
+                  tick={{ fontSize: 11, fill: "#9aa6c4" }}
                   interval={0}
                   angle={-20}
                   textAnchor="end"
                   height={48}
                 />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#52635a" }} />
-                <Tooltip />
-                <Bar dataKey="count" name="Scans" fill="#15803d" radius={[6, 6, 0, 0]} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#9aa6c4" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "rgba(10,16,34,0.92)",
+                    border: "1px solid rgba(150,175,230,0.22)",
+                    borderRadius: "12px",
+                    color: "#f3f6ff",
+                  }}
+                />
+                <Bar dataKey="count" name="Scans" fill="#5df0a8" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -223,24 +230,31 @@ export default function DashboardCharts() {
                 data={stats.dailyTrend}
                 margin={{ top: 8, right: 12, left: -16, bottom: 8 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2ebe6" />
-                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#52635a" }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#52635a" }} />
-                <Tooltip />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(150,175,230,0.12)" />
+                <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#9aa6c4" }} />
+                <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: "#9aa6c4" }} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "rgba(10,16,34,0.92)",
+                    border: "1px solid rgba(150,175,230,0.22)",
+                    borderRadius: "12px",
+                    color: "#f3f6ff",
+                  }}
+                />
                 <Area
                   type="monotone"
                   dataKey="total"
                   name="Total Scans"
-                  stroke="#0f766e"
-                  fill="#ccfbf1"
+                  stroke="#3a6cff"
+                  fill="rgba(58,108,255,0.22)"
                   strokeWidth={2}
                 />
                 <Area
                   type="monotone"
                   dataKey="recyclable"
                   name="Recyclable"
-                  stroke="#15803d"
-                  fill="#bbf7d0"
+                  stroke="#5df0a8"
+                  fill="rgba(93,240,168,0.22)"
                   strokeWidth={2}
                 />
               </AreaChart>

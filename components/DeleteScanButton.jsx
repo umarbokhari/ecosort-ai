@@ -60,7 +60,7 @@ export default function DeleteScanButton({ scanId }) {
           size="sm"
           variant="outline"
           onClick={() => setConfirming(true)}
-          className="text-destructive hover:bg-red-50"
+          className="text-red-300 hover:bg-red-500/15"
         >
           <Trash2 className="h-4 w-4" />
           Delete Scan
