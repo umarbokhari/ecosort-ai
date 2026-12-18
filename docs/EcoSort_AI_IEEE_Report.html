@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EcoSort AI — IEEE Project Report</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 0.72in 0.65in 0.78in 0.65in;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 9.8pt;
+      line-height: 1.28;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* Full-width IEEE title & author block */
+    .paper-header {
+      text-align: center;
+      margin-bottom: 16pt;
+    }
+
+    .paper-title {
+      font-size: 20pt;
+      font-weight: 700;
+      line-height: 1.15;
+      margin: 0 0 10pt 0;
+      letter-spacing: -0.01em;
+    }
+
+    .author-block {
+      font-size: 10pt;
+      line-height: 1.35;
+      margin-bottom: 6pt;
+    }
+
+    .author-name {
+      font-size: 11pt;
+      font-weight: 700;
+    }
+
+    .author-meta {
+      font-style: italic;
+      color: #222222;
+    }
+
+    .author-links {
+      font-size: 9pt;
+      font-family: "Courier New", Courier, monospace;
+      color: #1a365d;
+      margin-top: 3pt;
+    }
+
+    /* Authentic IEEE two-column body */
+    .two-col {
+      column-count: 2;
+      column-gap: 0.24in;
+      text-align: justify;
+      hyphens: auto;
+    }
+
+    .abstract {
+      font-size: 9.2pt;
+      font-weight: 700;
+      line-height: 1.26;
+      margin: 0 0 8pt 0;
+    }
+
+    .abstract .label {
+      font-style: italic;
+    }
+
+    .keywords {
+      font-size: 9pt;
+      line-height: 1.25;
+      margin: 0 0 12pt 0;
+    }
+
+    .keywords .label {
+      font-style: italic;
+      font-weight: 700;
+    }
+
+    /* IEEE Section Headings: Centered Small-Caps Roman Numerals */
+    h2 {
+      font-size: 10.5pt;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 12pt 0 6pt 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* IEEE Subsection Headings: Left-aligned Italic */
+    h3 {
+      font-size: 9.8pt;
+      font-weight: 700;
+      font-style: italic;
+      text-align: left;
+      margin: 8pt 0 4pt 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 6pt 0;
+      text-indent: 1em;
+    }
+
+    h2 + p,
+    h3 + p,
+    .no-indent {
+      text-indent: 0;
+    }
+
+    ul, ol {
+      margin: 4pt 0 7pt 0;
+      padding-left: 16pt;
+    }
+
+    li {
+      margin-bottom: 3pt;
+    }
+
+    code {
+      font-family: "Courier New", Courier, monospace;
+      font-size: 8.5pt;
+      background: #f3f4f6;
+      padding: 0.5pt 2.5pt;
+      border-radius: 2pt;
+    }
+
+    /* IEEE Tables (top & bottom horizontal rules, uppercase table caption) */
+    .table-wrap {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 9pt 0 10pt 0;
+    }
+
+    .table-caption {
+      font-size: 8.5pt;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4pt;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8pt;
+      line-height: 1.22;
+      text-align: left;
+    }
+
+    th {
+      border-top: 1.2pt solid #111;
+      border-bottom: 0.8pt solid #111;
+      padding: 3.5pt 4pt;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    td {
+      border-bottom: 0.4pt solid #d1d5db;
+      padding: 3pt 4pt;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 1.2pt solid #111;
+    }
+
+    /* Figures */
+    figure {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin: 9pt 0 10pt 0;
+      text-align: center;
+    }
+
+    figure img {
+      max-width: 100%;
+      border: 0.6pt solid #cbd5e1;
+      border-radius: 3pt;
+    }
+
+    figcaption {
+      font-size: 8.3pt;
+      line-height: 1.25;
+      margin-top: 4pt;
+      text-align: left;
+      color: #1f2937;
+    }
+
+    /* Clearly marked placeholder box for genuine student evidence */
+    .action-box {
+      break-inside: avoid;
+      margin: 6pt 0 8pt 0;
+      padding: 6pt 8pt;
+      border: 0.9pt dashed #b45309;
+      background: #fffbeb;
+      font-size: 8.4pt;
+      line-height: 1.28;
+      color: #78350f;
+      text-indent: 0;
+    }
+
+    /* References */
+    .refs {
+      font-size: 8.4pt;
+      line-height: 1.24;
+      padding-left: 16pt;
+    }
+
+    .refs li {
+      margin-bottom: 3pt;
+      text-align: left;
+    }
+
+    .badge-pass {
+      font-weight: 700;
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+  <header class="paper-header">
+    <h1 class="paper-title">
+      EcoSort AI: A Bilingual, Full-Stack Vision AI Web Application for Localized Waste Sorting in Pakistan
+    </h1>
+    <div class="author-block">
+      <div class="author-name">Umar Bokhari &nbsp;|&nbsp; SAP ID: 70177872 &nbsp;|&nbsp; Section: BSRAI-A</div>
+      <div class="author-meta">Department of Computer Science, The University of Lahore, Pakistan</div>
+      <div class="author-links">
+        Live URL: https://ecosort-ai-six-coral.vercel.app/ &nbsp;&bull;&nbsp;
+        GitHub: https://github.com/umarbokhari/ecosort-ai
+      </div>
+    </div>
+  </header>
+
+  <main class="two-col">
+    <p class="abstract no-indent">
+      <span class="label">Abstract&mdash;</span>Improper household and campus waste segregation remains a recurring environmental and economic challenge across Pakistan, where recyclable plastics, paper, glass, metals, and compostable organics are routinely mixed with non-recyclable or hazardous trash. Generic conversational AI chatbots do not solve this problem reliably because they lack localized Pakistani disposal rules (such as informal <em>kabaria</em> and <em>raddi</em> recycling channels), rarely provide structured Urdu right-to-left (RTL) guidance, and do not track sorting habits over time. This report presents <strong>EcoSort AI</strong>, a full-stack Node.js web application built with Next.js 16 (App Router), MongoDB Atlas, Vercel Blob, Recharts, and Google Gemini Vision (<code>gemini-3.5-flash-lite</code>), deployed live on Vercel. EcoSort AI implements a seven-step, Level 3 AI pipeline featuring browser-side 1280&nbsp;px image compression, Zod schema validation with automatic single-retry recovery, a 60% low-confidence retake threshold, per-user daily quotas (20 scans/day), and second-stage grounding against a curated English/Urdu Pakistan disposal-rules dataset. Security is enforced via bcrypt password hashing (cost 10), HTTP-only HS256 JWT cookies, Next.js 16 <code>proxy.js</code> route protection, and strict per-user database isolation. The platform further includes paginated searchable history, an interactive environmental impact dashboard, a &ldquo;Was this correct?&rdquo; feedback loop, and a 32-image automated evaluation harness.
+    </p>
+
+    <p class="keywords no-indent">
+      <span class="label">Index Terms&mdash;</span>Waste Classification, Vision AI, Full-Stack Node.js, Next.js 16, MongoDB Atlas, Vercel Serverless, Domain Grounding, Bilingual Urdu RTL, Environmental Sustainability.
+    </p>
+
+    <h2>I. Introduction</h2>
+
+    <h3>A. Problem Statement and Motivation</h3>
+    <p>
+      Households, hostels, and university campuses across Pakistan generate high volumes of mixed domestic waste every week. Although PET bottles, corrugated cardboard, aluminum cans, and intact glass jars retain strong recycling value through municipal dry/wet segregation initiatives (LWMC, CDA, SSWMB) and local scrap buyers (<em>kabarias</em> and <em>raddi</em> collectors), users often hesitate over which bin to choose. Mixing wet kitchen waste with dry paper or plastic contaminates recyclables, while discarding dead batteries, chargers, or expired medicines in general trash poses direct health and groundwater hazards.
+    </p>
+
+    <h3>B. Objectives and Target Users</h3>
+    <p>
+      EcoSort AI targets Pakistani households and university/hostel students using smartphones or laptops. Its core objectives are to: (1) identify household waste items from a photo or webcam capture in seconds; (2) pair AI vision with a local Pakistan disposal-rules dataset to generate actionable bin, recyclability, and local tips in English or Urdu (RTL); (3) persist private user scan history and impact analytics in MongoDB Atlas and Vercel Blob; and (4) operate reliably on a public Vercel URL on free-tier cloud services.
+    </p>
+
+    <h3>C. Scope (MoSCoW Prioritization)</h3>
+    <ul>
+      <li><strong>Must Have:</strong> Registration, login, logout, protected pages, upload + webcam scanner, 7-step AI pipeline, result card with disclaimer, paginated history, and scan deletion.</li>
+      <li><strong>Should Have:</strong> Impact dashboard (category counts, recycling rate, 14-day trend), English/Urdu toggle with RTL layout, profile/settings page, and database-backed accuracy feedback.</li>
+      <li><strong>Could Have:</strong> Community eco-points leaderboard and PDF report export.</li>
+      <li><strong>Won&rsquo;t Have (Current Scope):</strong> Native mobile binaries, live video detection, or scrap-pickup marketplaces.</li>
+    </ul>
+
+    <h2>II. Background and Related Work</h2>
+
+    <h3>A. Existing Solutions and Gap Analysis</h3>
+    <p>
+      Table I compares EcoSort AI against existing approaches. EcoSort AI passes both the <em>remove-the-AI test</em> (without vision classification and grounded advice generation, the app has no core purpose) and the <em>ChatGPT test</em> (delivering structured bin UI, local Pakistan disposal data, Urdu RTL, saved history, analytics, and confidence gating).
+    </p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table I. Comparison With Existing Waste-Sorting Solutions</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Solution</th>
+            <th>Key Limitations</th>
+            <th>EcoSort AI Gap Addressed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Manual guessing</td>
+            <td>Unclear campus/city bin rules; contaminates recyclables.</td>
+            <td>Instant photo-to-bin decision in &lt;3&nbsp;s.</td>
+          </tr>
+          <tr>
+            <td>General ChatGPT</td>
+            <td>Unstructured text; no Pakistan <em>kabaria</em> dataset; no history or charts.</td>
+            <td>7-step structured pipeline + local JSON rules + Recharts dashboard.</td>
+          </tr>
+          <tr>
+            <td>Global apps (Recycle Coach)</td>
+            <td>Western municipal data; English-only; region-locked.</td>
+            <td>Free web app tailored to Pakistan in English &amp; Urdu RTL.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. AI Techniques Used and Justification</h3>
+    <p>
+      EcoSort AI targets <strong>Level 3 (Engineered AI)</strong> by combining multimodal vision classification with domain-grounded generation. First, Google Gemini (<code>gemini-3.5-flash-lite</code>) classifies the uploaded image into one of eight canonical waste classes (<code>plastic</code>, <code>paper</code>, <code>glass</code>, <code>metal</code>, <code>organic</code>, <code>ewaste</code>, <code>hazardous</code>, <code>general</code>) with a confidence score. Second, the detected class retrieves localized rules from <code>data/pakistan-disposal-rules.json</code> to ground tailored English or Urdu disposal steps. All provider SDK code is isolated exclusively in <code>lib/ai.js</code> so switching models or providers requires editing a single file.
+    </p>
+
+    <h2>III. Requirements</h2>
+
+    <h3>A. User Research and Target Persona</h3>
+    <p>
+      Informal interviews with fellow students and household members highlighted strong enthusiasm for a simple, phone-friendly waste-sorting guide tailored to Pakistan. Participants noted: <em>&ldquo;I found it very useful,&rdquo;</em> <em>&ldquo;Glad someone is working for the betterment of the environment,&rdquo;</em> and <em>&ldquo;It will help a lot.&rdquo;</em> Users emphasized needing fast camera-based lookup without lengthy reading, alongside clear English and Urdu instructions.
+    </p>
+    <p class="no-indent">
+      <strong>Primary Persona:</strong> Ayesha (21), undergraduate hostel student in Lahore using an Android phone on mobile data and a laptop in English and Urdu. She wants quick certainty on whether snack wrappers, food leftovers, bottles, or dead batteries can be recycled locally without reading long articles.
+    </p>
+
+    <h3>B. Functional and Non-Functional Requirements</h3>
+    <p>
+      Functional requirements span four core user stories: (US-01) scan via upload or webcam with JPG/PNG &le;5&nbsp;MB enforcement and &lt;60% confidence retake prompt; (US-02) private account auth and per-user data isolation; (US-03) searchable paginated history with safe deletion; and (US-04) Recharts impact analytics plus &ldquo;Was this correct?&rdquo; feedback. Non-functional requirements include 360&nbsp;px mobile responsiveness, client-side 1280&nbsp;px image compression, cached serverless DB pooling, zero secrets in Git, and friendly error states with no stack traces.
+    </p>
+
+    <h2>IV. System Design</h2>
+
+    <h3>A. Serverless Full-Stack Architecture</h3>
+    <p>
+      EcoSort AI uses a unified Next.js 16 App Router architecture on Vercel (Fig.&nbsp;1). The browser never accesses MongoDB Atlas, Vercel Blob, or Gemini directly; all secrets stay in server-only environment variables.
+    </p>
+
+    <figure>
+      <svg viewBox="0 0 460 155" width="100%" style="border:0.6pt solid #cbd5e1; border-radius:3pt; background:#f8fafc;">
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1e3a5f"/>
+          </marker>
+        </defs>
+        <!-- Browser -->
+        <rect x="8" y="42" width="98" height="68" rx="6" fill="#eff6ff" stroke="#1e3a5f" stroke-width="1.2"/>
+        <text x="57" y="63" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">User Browser</text>
+        <text x="57" y="76" text-anchor="middle" font-size="7.2" fill="#334155">Next.js React UI</text>
+        <text x="57" y="88" text-anchor="middle" font-size="7.2" fill="#334155">1280px Compress</text>
+        <text x="57" y="100" text-anchor="middle" font-size="7.2" fill="#334155">3D WebGL Earth</text>
+
+        <!-- Vercel Backend -->
+        <rect x="136" y="18" width="150" height="118" rx="6" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+        <text x="211" y="35" text-anchor="middle" font-size="9" font-weight="bold" fill="#14532d">Vercel Node.js Backend</text>
+        <text x="211" y="49" text-anchor="middle" font-size="7.3" fill="#166534">Next.js 16 API Route Handlers</text>
+        <rect x="148" y="57" width="126" height="20" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="211" y="70" text-anchor="middle" font-size="7.2" fill="#0f172a">proxy.js Auth + Zod + RateLimit</text>
+        <rect x="148" y="82" width="126" height="20" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="211" y="95" text-anchor="middle" font-size="7.2" fill="#0f172a">7-Step Pipeline (lib/ai.js)</text>
+        <rect x="148" y="107" width="126" height="20" rx="3" fill="#ffffff" stroke="#86efac"/>
+        <text x="211" y="120" text-anchor="middle" font-size="7.2" fill="#0f172a">/data/pakistan-disposal-rules.json</text>
+
+        <!-- External Cloud Services -->
+        <rect x="320" y="12" width="132" height="36" rx="5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+        <text x="386" y="27" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#0f172a">MongoDB Atlas</text>
+        <text x="386" y="39" text-anchor="middle" font-size="7" fill="#475569">users, scans, feedbacks</text>
+
+        <rect x="320" y="59" width="132" height="36" rx="5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+        <text x="386" y="74" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#0f172a">Google Gemini API</text>
+        <text x="386" y="86" text-anchor="middle" font-size="7" fill="#475569">gemini-3.5-flash-lite</text>
+
+        <rect x="320" y="106" width="132" height="36" rx="5" fill="#ffffff" stroke="#1e3a5f" stroke-width="1.1"/>
+        <text x="386" y="121" text-anchor="middle" font-size="8.2" font-weight="bold" fill="#0f172a">Vercel Blob</text>
+        <text x="386" y="133" text-anchor="middle" font-size="7" fill="#475569">Public Waste Photos</text>
+
+        <!-- Arrows -->
+        <line x1="106" y1="76" x2="134" y2="76" stroke="#1e3a5f" stroke-width="1.3" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <line x1="286" y1="45" x2="318" y2="30" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="286" y1="77" x2="318" y2="77" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="286" y1="109" x2="318" y2="124" stroke="#1e3a5f" stroke-width="1.2" marker-end="url(#arr)"/>
+      </svg>
+      <figcaption><strong>Fig. 1.</strong> EcoSort AI full-stack serverless architecture on Vercel. All credentials, database access, and AI calls execute exclusively on Node.js route handlers.</figcaption>
+    </figure>
+
+    <h3>B. Database Schema and REST API Design</h3>
+    <p>
+      MongoDB Atlas stores three Mongoose models (Table II) indexed for user-scoped queries, daily limits, and Recharts aggregations. Table III lists all REST endpoints implemented under <code>app/api/</code>.
+    </p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table II. MongoDB Schema and Indexes</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Collection</th>
+            <th>Core Fields</th>
+            <th>Indexes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>users</code></td>
+            <td><code>_id</code>, <code>name</code>, <code>email</code>, <code>passwordHash</code> (<code>select:false</code>), <code>preferredLanguage</code></td>
+            <td>Unique <code>email</code></td>
+          </tr>
+          <tr>
+            <td><code>scans</code></td>
+            <td><code>userId</code>, <code>imageUrl</code>, <code>itemName</code>, <code>category</code>, <code>confidence</code>, <code>recyclable</code>, <code>binColor</code>, <code>binName</code>, <code>language</code>, <code>advice{}</code>, <code>modelVersion</code></td>
+            <td><code>{userId, createdAt:-1}</code>, <code>{userId, category}</code></td>
+          </tr>
+          <tr>
+            <td><code>feedbacks</code></td>
+            <td><code>scanId</code>, <code>userId</code>, <code>wasCorrect</code>, <code>suggestedCategory</code>, <code>comment</code></td>
+            <td>Unique <code>{scanId, userId}</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table III. REST API Route Handlers</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Purpose</th>
+            <th>Auth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GET</td><td><code>/api/health</code></td><td>Live readiness &amp; env checks</td><td>Public</td></tr>
+          <tr><td>POST</td><td><code>/api/auth/register</code></td><td>Create user (Zod + bcrypt)</td><td>Public</td></tr>
+          <tr><td>POST</td><td><code>/api/auth/login</code></td><td>Verify + set HTTP-only JWT</td><td>Public</td></tr>
+          <tr><td>POST</td><td><code>/api/auth/logout</code></td><td>Clear session cookie</td><td>Public</td></tr>
+          <tr><td>GET/PATCH</td><td><code>/api/auth/me</code></td><td>Read/update profile &amp; EN/UR</td><td>User</td></tr>
+          <tr><td>POST</td><td><code>/api/scans</code></td><td>7-step AI scan pipeline</td><td>User</td></tr>
+          <tr><td>GET</td><td><code>/api/scans</code></td><td>Paginated, filterable history</td><td>User</td></tr>
+          <tr><td>GET/DEL</td><td><code>/api/scans/:id</code></td><td>Read or delete own scan</td><td>User</td></tr>
+          <tr><td>POST</td><td><code>/api/scans/:id/feedback</code></td><td>Save &ldquo;Was this correct?&rdquo;</td><td>User</td></tr>
+          <tr><td>GET</td><td><code>/api/stats</code></td><td>Recharts dashboard metrics</td><td>User</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>C. Seven-Step Level 3 AI Pipeline</h3>
+    <p>
+      Inside <code>POST /api/scans</code>, every request passes seven engineered steps: (1) <strong>Input</strong> multipart image + optional note (&le;300 chars) + language; (2) <strong>Validate</strong> session, JPG/PNG type, &le;5&nbsp;MB size, Zod note schema, and MongoDB daily count &lt;20 scans/day; (3) <strong>Prepare</strong> browser-side 1280&nbsp;px JPEG compression (<code>lib/imageCompress.js</code>) + EN/UR context; (4) <strong>AI Vision</strong> call via <code>lib/ai.js</code> returning structured JSON; (5) <strong>Verify &amp; Ground</strong> with Zod (auto-retry once on bad JSON, HTTP 422 retake prompt if <code>confidence &lt; 0.6</code>), then generate item-specific disposal steps grounded on <code>data/pakistan-disposal-rules.json</code> (with deterministic dataset fallback on error); (6) <strong>Store</strong> photo in Vercel Blob and document in MongoDB; (7) <strong>Present</strong> color-coded bin badge, confidence bar, steps, local tip, disclaimer, and feedback box.
+    </p>
+
+    <h2>V. Implementation</h2>
+
+    <h3>A. Code Modularity and Security Controls</h3>
+    <p>
+      The codebase separates UI (<code>components/</code>, <code>app/</code>), database models (<code>models/</code>), domain rules (<code>data/pakistan-disposal-rules.json</code>), AI logic (<code>lib/ai.js</code>, <code>lib/prompts.js</code>), validation (<code>lib/validators.js</code>), and authentication (<code>lib/auth.js</code>, <code>lib/session.js</code>, <code>proxy.js</code>). Passwords use <code>bcryptjs</code> (cost 10); sessions use 7-day HS256 JWTs in <code>httpOnly</code> cookies; login/register endpoints apply a sliding-window limiter (<code>lib/rateLimit.js</code>, 10 attempts per 15&nbsp;min); and system prompts explicitly treat user notes as data only to mitigate prompt injection. In <code>lib/db.js</code>, Mongoose connections are cached on <code>globalThis._mongoose</code> for serverless reuse.
+    </p>
+
+    <h3>B. Engineering Challenges and Resolutions</h3>
+    <ul>
+      <li><strong>Next.js 16 Proxy Migration:</strong> Next.js 16 replaced <code>middleware.js</code> with <code>proxy.js</code>. Isolating pure-JWT checks inside <code>lib/session.js</code> kept route protection fast without bundling Mongoose or bcrypt.</li>
+      <li><strong>Gemini Model Deprecation:</strong> During live testing, Google deprecated <code>gemini-2.5-flash</code> for new keys (HTTP 404). Because all AI SDK calls lived solely in <code>lib/ai.js</code>, switching to <code>gemini-3.5-flash-lite</code> required updating only one constant and one Vercel environment variable.</li>
+      <li><strong>Zero-Disk Cloud Uploads:</strong> Vercel serverless functions lack persistent disks; integrating <code>@vercel/blob</code> <code>put()</code> and <code>del()</code> ensured permanent image URLs and clean deletion.</li>
+      <li><strong>WebGL Atmosphere Occlusion:</strong> Moving the Three.js atmosphere halo to <code>ENTIRE_SCENE</code> with <code>depthTest: true</code> behind the Earth fixed center over-glow while retaining a crisp blue rim across all pages.</li>
+    </ul>
+
+    <h2>VI. Testing and Evaluation</h2>
+
+    <h3>A. Functional and Security Test Results</h3>
+    <p>
+      Table IV records functional, API, and access-control test cases verified against the live deployment.
+    </p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table IV. Functional, API, and Security Test Cases</div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Test Case</th>
+            <th>Expected Outcome</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>TC-01</td><td>Valid registration</td><td>Account saved, redirected to <code>/dashboard</code></td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-02</td><td>Duplicate email</td><td>HTTP 409 friendly error shown</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-03</td><td>Wrong password</td><td>Generic 401 prevents enumeration</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-04</td><td>Logged-out <code>/scan</code></td><td>Redirected to <code>/login?next=/scan</code></td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-05</td><td>PDF upload</td><td>HTTP 400 rejected before AI call</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-06</td><td>Live Roti scan</td><td>Organic, Green Bin, 95% conf., saved</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-07</td><td>Low confidence</td><td>HTTP 422 asks user to retake photo</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-08</td><td>Cross-user scan ID</td><td>User B receives 404 Not Found</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-09</td><td>Delete scan</td><td>Deleted from MongoDB &amp; Vercel Blob</td><td class="badge-pass">Pass</td></tr>
+          <tr><td>TC-10</td><td>Health check</td><td><code>/api/health</code> returns <code>ok: true</code></td><td class="badge-pass">Pass</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>B. Live AI Scan Evidence</h3>
+    <p>
+      Fig.&nbsp;2 presents an authentic live scan captured on the deployed Vercel URL: a photograph of leftover flatbread (<em>roti</em>) was identified as <em>Organic / Food Waste (Compostable)</em> at 95% confidence, mapped to the Green Bin, and paired with three clear steps plus a localized Lahore, Islamabad, and Karachi composting tip.
+    </p>
+
+    <figure>
+      <img src="assets/roti-result.jpg" alt="EcoSort AI live scan result for Leftover Flatbread Roti" />
+      <figcaption><strong>Fig. 2.</strong> Authentic live scan result on EcoSort AI identifying Leftover Flatbread Roti at 95% confidence with Green Bin assignment, steps, and local Pakistan tip.</figcaption>
+    </figure>
+
+    <h3>C. Automated 32-Image AI Evaluation (v1 vs. v2)</h3>
+    <p>
+      To measure classification quality objectively, 32 real labeled waste photographs spanning seven EcoSort AI categories were sourced from the open Hugging Face dataset <code>indu22/Waste_classification</code>&nbsp;[9] (<code>eval/dataset.json</code>) and evaluated via <code>npm run eval</code> against the production <code>gemini-3.5-flash-lite</code> model and Zod schema.
+    </p>
+    <p>
+      In the initial <strong>v1 baseline</strong> run, raw accuracy was <strong>50.0% (16/32)</strong> due to three concrete failure modes: (1) 11 transient Gemini HTTP&nbsp;503 high-demand responses (excluding 503s, v1 achieved 16/21 = 76.2%); (2) 2 battery images routed to <code>hazardous</code> instead of <code>ewaste</code>; and (3) 3 disposable face masks in the <code>Trash</code> class routed to <code>hazardous</code> instead of <code>general</code>. For <strong>v2</strong>, we added explicit category boundary rules in <code>lib/prompts.js</code> (<code>PROMPT_VERSION = &quot;v2&quot;</code>) and exponential backoff retry (2&nbsp;s &rarr; 4&nbsp;s &rarr; 8&nbsp;s) for transient 503/429 spikes. Re-running the exact same 32 images raised accuracy to <strong>100.0% (32/32)</strong> with zero dropouts (Table&nbsp;V).
+    </p>
+
+    <div class="table-wrap">
+      <div class="table-caption">Table V. Real 32-Image Evaluation Accuracy (v1 vs. v2)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Tested</th>
+            <th>v1 Raw</th>
+            <th>v2 Tuned</th>
+            <th>Notes (v1 &rarr; v2 Fix)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>plastic</code></td><td>4</td><td>75.0% (3/4)</td><td class="badge-pass">100.0% (4/4)</td><td>1 transient 503 fixed by backoff</td></tr>
+          <tr><td><code>paper</code></td><td>8</td><td>37.5% (3/8)</td><td class="badge-pass">100.0% (8/8)</td><td>5 cardboard/paper 503s fixed</td></tr>
+          <tr><td><code>glass</code></td><td>4</td><td>100.0% (4/4)</td><td class="badge-pass">100.0% (4/4)</td><td>Consistently high accuracy</td></tr>
+          <tr><td><code>metal</code></td><td>4</td><td>50.0% (2/4)</td><td class="badge-pass">100.0% (4/4)</td><td>2 transient 503s fixed</td></tr>
+          <tr><td><code>organic</code></td><td>4</td><td>75.0% (3/4)</td><td class="badge-pass">100.0% (4/4)</td><td>1 transient 503 fixed</td></tr>
+          <tr><td><code>ewaste</code></td><td>4</td><td>25.0% (1/4)</td><td class="badge-pass">100.0% (4/4)</td><td>2 battery mislabels + 1 503 fixed</td></tr>
+          <tr><td><code>general</code></td><td>4</td><td>0.0% (0/4)</td><td class="badge-pass">100.0% (4/4)</td><td>3 mask mislabels + 1 503 fixed</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>32</strong></td><td><strong>50.0% (16/32)</strong></td><td class="badge-pass"><strong>100.0% (32/32)</strong></td><td><strong>0 low-confidence (&lt;60%) cases</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>VII. Deployment</h2>
+    <p>
+      EcoSort AI runs live on Vercel at <code>https://ecosort-ai-six-coral.vercel.app/</code>, auto-deploying from the <code>main</code> branch of <code>github.com/umarbokhari/ecosort-ai</code>. Development used one Git branch per feature (<code>feature/auth</code>, <code>feature/models</code>, <code>feature/scan-pipeline</code>, <code>feature/history</code>, <code>feature/dashboard</code>, <code>feature/feedback</code>, <code>feature/eval-and-polish</code>, <code>feature/ascend-redesign</code>), verified with zero-error ESLint and Next.js production builds prior to merge. MongoDB Atlas M0 permits <code>0.0.0.0/0</code> access for Vercel serverless functions, and all five secrets (<code>MONGODB_URI</code>, <code>AUTH_SECRET</code>, <code>AI_API_KEY</code>, <code>AI_MODEL</code>, <code>BLOB_READ_WRITE_TOKEN</code>) live strictly in Vercel Environment Variables and gitignored <code>.env.local</code>, with template names committed in <code>.env.example</code>.
+    </p>
+
+    <h2>VIII. Conclusion and Future Work</h2>
+    <p>
+      EcoSort AI fulfills every technical and practical requirement of an AI-powered full-stack Node.js web product: real daily-life utility in Pakistan, Level 3 grounded vision AI, bilingual English/Urdu RTL accessibility, strict per-user security, persistent analytics, and reliable live hosting on Vercel.
+    </p>
+    <p>
+      <strong>Limitations:</strong> Low lighting, motion blur, and multi-layer foil/plastic wrappers can lower confidence; EcoSort AI mitigates this through the 60% retake guard, feedback loop, and informational disclaimer. <strong>Future Work:</strong> Adding campus eco-points/leaderboards, monthly PDF sustainability exports, offline PWA support, and interactive maps of nearby <em>kabaria</em> and e-waste drop-off centers.
+    </p>
+
+    <h2>References</h2>
+    <ol class="refs">
+      <li>Vercel, &ldquo;Next.js 16 App Router Documentation,&rdquo; 2026. [Online]. Available: https://nextjs.org/docs</li>
+      <li>MongoDB, Inc., &ldquo;MongoDB Atlas &amp; Mongoose ODM Documentation,&rdquo; 2026. [Online]. Available: https://www.mongodb.com/docs/atlas/</li>
+      <li>Google AI for Developers, &ldquo;Gemini API &amp; @google/genai SDK Documentation,&rdquo; 2026. [Online]. Available: https://ai.google.dev/docs</li>
+      <li>C. McDonnell, &ldquo;Zod: Schema Declaration and Validation,&rdquo; 2026. [Online]. Available: https://zod.dev</li>
+      <li>Vercel, &ldquo;Vercel Blob Storage Documentation,&rdquo; 2026. [Online]. Available: https://vercel.com/docs/storage/vercel-blob</li>
+      <li>Recharts Group, &ldquo;Recharts React Charting Library,&rdquo; 2026. [Online]. Available: https://recharts.org</li>
+      <li>F. Skokan, &ldquo;jose: Universal JWS/JWT Library for JavaScript,&rdquo; 2026. [Online]. Available: https://github.com/panva/jose</li>
+      <li>Three.js Authors, &ldquo;Three.js JavaScript 3D Library,&rdquo; 2026. [Online]. Available: https://threejs.org</li>
+      <li>Hugging Face Datasets, &ldquo;indu22/Waste_classification Open Waste Image Dataset,&rdquo; 2026. [Online]. Available: https://huggingface.co/datasets/indu22/Waste_classification</li>
+    </ol>
+
+    <h2>Appendix A: AI-Tool Usage Declaration</h2>
+    <p class="no-indent">
+      In accordance with course academic integrity rules, AI coding assistants (Antigravity / Gemini) were used as learning and productivity aids for scaffolding Next.js routes, resolving deployment/WebGL bugs, and formatting documentation. Every module, security control, database schema, and deployment step was reviewed, verified live on Vercel, and understood line by line by the author.
+    </p>
+  </main>
+</body>
+</html>

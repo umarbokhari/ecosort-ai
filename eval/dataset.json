@@ -1,41 +1,194 @@
 [
-  { "id": "P-01", "file": "eval/images/plastic-01.jpg", "expectedCategory": "plastic", "description": "Clear PET water bottle" },
-  { "id": "P-02", "file": "eval/images/plastic-02.jpg", "expectedCategory": "plastic", "description": "Shampoo or detergent HDPE bottle" },
-  { "id": "P-03", "file": "eval/images/plastic-03.jpg", "expectedCategory": "plastic", "description": "Plastic yogurt tub or takeaway container" },
-  { "id": "P-04", "file": "eval/images/plastic-04.jpg", "expectedCategory": "plastic", "description": "Crushed cold-drink plastic bottle" },
-
-  { "id": "PA-01", "file": "eval/images/paper-01.jpg", "expectedCategory": "paper", "description": "Old newspaper stack" },
-  { "id": "PA-02", "file": "eval/images/paper-02.jpg", "expectedCategory": "paper", "description": "Cardboard delivery box" },
-  { "id": "PA-03", "file": "eval/images/paper-03.jpg", "expectedCategory": "paper", "description": "Used university notebook pages" },
-  { "id": "PA-04", "file": "eval/images/paper-04.jpg", "expectedCategory": "paper", "description": "Paper shopping bag" },
-
-  { "id": "G-01", "file": "eval/images/glass-01.jpg", "expectedCategory": "glass", "description": "Glass soda bottle" },
-  { "id": "G-02", "file": "eval/images/glass-02.jpg", "expectedCategory": "glass", "description": "Empty jam or pickle glass jar" },
-  { "id": "G-03", "file": "eval/images/glass-03.jpg", "expectedCategory": "glass", "description": "Glass ketchup bottle" },
-  { "id": "G-04", "file": "eval/images/glass-04.jpg", "expectedCategory": "glass", "description": "Clear glass drinking tumbler (cracked)" },
-
-  { "id": "M-01", "file": "eval/images/metal-01.jpg", "expectedCategory": "metal", "description": "Aluminum soda can" },
-  { "id": "M-02", "file": "eval/images/metal-02.jpg", "expectedCategory": "metal", "description": "Tin food can (beans or ghee tin)" },
-  { "id": "M-03", "file": "eval/images/metal-03.jpg", "expectedCategory": "metal", "description": "Clean aluminum foil ball" },
-  { "id": "M-04", "file": "eval/images/metal-04.jpg", "expectedCategory": "metal", "description": "Metal jar lid" },
-
-  { "id": "O-01", "file": "eval/images/organic-01.jpg", "expectedCategory": "organic", "description": "Banana peel" },
-  { "id": "O-02", "file": "eval/images/organic-02.jpg", "expectedCategory": "organic", "description": "Apple core or fruit scraps" },
-  { "id": "O-03", "file": "eval/images/organic-03.jpg", "expectedCategory": "organic", "description": "Used tea leaves or tea bags" },
-  { "id": "O-04", "file": "eval/images/organic-04.jpg", "expectedCategory": "organic", "description": "Vegetable peels (potato/onion)" },
-
-  { "id": "E-01", "file": "eval/images/ewaste-01.jpg", "expectedCategory": "ewaste", "description": "Broken phone charger cable" },
-  { "id": "E-02", "file": "eval/images/ewaste-02.jpg", "expectedCategory": "ewaste", "description": "Used AA/AAA batteries" },
-  { "id": "E-03", "file": "eval/images/ewaste-03.jpg", "expectedCategory": "ewaste", "description": "Broken earphones or headphones" },
-  { "id": "E-04", "file": "eval/images/ewaste-04.jpg", "expectedCategory": "ewaste", "description": "Old smartphone or power bank" },
-
-  { "id": "H-01", "file": "eval/images/hazardous-01.jpg", "expectedCategory": "hazardous", "description": "Expired medicine blister pack" },
-  { "id": "H-02", "file": "eval/images/hazardous-02.jpg", "expectedCategory": "hazardous", "description": "Empty bleach or toilet cleaner bottle" },
-  { "id": "H-03", "file": "eval/images/hazardous-03.jpg", "expectedCategory": "hazardous", "description": "CFL / energy-saver bulb" },
-  { "id": "H-04", "file": "eval/images/hazardous-04.jpg", "expectedCategory": "hazardous", "description": "Spray paint or insecticide aerosol can" },
-
-  { "id": "GE-01", "file": "eval/images/general-01.jpg", "expectedCategory": "general", "description": "Shiny multi-layer chips packet" },
-  { "id": "GE-02", "file": "eval/images/general-02.jpg", "expectedCategory": "general", "description": "Used tissue paper" },
-  { "id": "GE-03", "file": "eval/images/general-03.jpg", "expectedCategory": "general", "description": "Greasy soiled pizza box" },
-  { "id": "GE-04", "file": "eval/images/general-04.jpg", "expectedCategory": "general", "description": "Disposable styrofoam cup" }
+  {
+    "id": "EV-01",
+    "file": "eval/images/ewaste-01.jpg",
+    "expectedCategory": "ewaste",
+    "description": "Battery #1 (row 0, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-02",
+    "file": "eval/images/ewaste-02.jpg",
+    "expectedCategory": "ewaste",
+    "description": "Battery #2 (row 1, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-03",
+    "file": "eval/images/ewaste-03.jpg",
+    "expectedCategory": "ewaste",
+    "description": "Battery #3 (row 2, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-04",
+    "file": "eval/images/ewaste-04.jpg",
+    "expectedCategory": "ewaste",
+    "description": "Battery #4 (row 3, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-05",
+    "file": "eval/images/organic-01.jpg",
+    "expectedCategory": "organic",
+    "description": "Biological #1 (row 100, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-06",
+    "file": "eval/images/organic-02.jpg",
+    "expectedCategory": "organic",
+    "description": "Biological #2 (row 101, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-07",
+    "file": "eval/images/organic-03.jpg",
+    "expectedCategory": "organic",
+    "description": "Biological #3 (row 102, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-08",
+    "file": "eval/images/organic-04.jpg",
+    "expectedCategory": "organic",
+    "description": "Biological #4 (row 122, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-09",
+    "file": "eval/images/cardboard-01.jpg",
+    "expectedCategory": "paper",
+    "description": "Cardboard #1 (row 214, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-10",
+    "file": "eval/images/cardboard-02.jpg",
+    "expectedCategory": "paper",
+    "description": "Cardboard #2 (row 215, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-11",
+    "file": "eval/images/cardboard-03.jpg",
+    "expectedCategory": "paper",
+    "description": "Cardboard #3 (row 216, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-12",
+    "file": "eval/images/cardboard-04.jpg",
+    "expectedCategory": "paper",
+    "description": "Cardboard #4 (row 217, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-13",
+    "file": "eval/images/glass-01.jpg",
+    "expectedCategory": "glass",
+    "description": "Glass #1 (row 400, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-14",
+    "file": "eval/images/glass-02.jpg",
+    "expectedCategory": "glass",
+    "description": "Glass #2 (row 401, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-15",
+    "file": "eval/images/glass-03.jpg",
+    "expectedCategory": "glass",
+    "description": "Glass #3 (row 402, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-16",
+    "file": "eval/images/glass-04.jpg",
+    "expectedCategory": "glass",
+    "description": "Glass #4 (row 403, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-17",
+    "file": "eval/images/metal-01.jpg",
+    "expectedCategory": "metal",
+    "description": "Metal #1 (row 500, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-18",
+    "file": "eval/images/metal-02.jpg",
+    "expectedCategory": "metal",
+    "description": "Metal #2 (row 501, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-19",
+    "file": "eval/images/metal-03.jpg",
+    "expectedCategory": "metal",
+    "description": "Metal #3 (row 520, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-20",
+    "file": "eval/images/metal-04.jpg",
+    "expectedCategory": "metal",
+    "description": "Metal #4 (row 521, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-21",
+    "file": "eval/images/paper-01.jpg",
+    "expectedCategory": "paper",
+    "description": "Paper #1 (row 612, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-22",
+    "file": "eval/images/paper-02.jpg",
+    "expectedCategory": "paper",
+    "description": "Paper #2 (row 613, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-23",
+    "file": "eval/images/paper-03.jpg",
+    "expectedCategory": "paper",
+    "description": "Paper #3 (row 614, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-24",
+    "file": "eval/images/paper-04.jpg",
+    "expectedCategory": "paper",
+    "description": "Paper #4 (row 615, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-25",
+    "file": "eval/images/plastic-01.jpg",
+    "expectedCategory": "plastic",
+    "description": "Plastic #1 (row 704, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-26",
+    "file": "eval/images/plastic-02.jpg",
+    "expectedCategory": "plastic",
+    "description": "Plastic #2 (row 705, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-27",
+    "file": "eval/images/plastic-03.jpg",
+    "expectedCategory": "plastic",
+    "description": "Plastic #3 (row 706, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-28",
+    "file": "eval/images/plastic-04.jpg",
+    "expectedCategory": "plastic",
+    "description": "Plastic #4 (row 707, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-29",
+    "file": "eval/images/general-01.jpg",
+    "expectedCategory": "general",
+    "description": "Trash #1 (row 918, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-30",
+    "file": "eval/images/general-02.jpg",
+    "expectedCategory": "general",
+    "description": "Trash #2 (row 919, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-31",
+    "file": "eval/images/general-03.jpg",
+    "expectedCategory": "general",
+    "description": "Trash #3 (row 920, indu22/Waste_classification)"
+  },
+  {
+    "id": "EV-32",
+    "file": "eval/images/general-04.jpg",
+    "expectedCategory": "general",
+    "description": "Trash #4 (row 921, indu22/Waste_classification)"
+  }
 ]

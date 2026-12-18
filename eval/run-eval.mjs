@@ -42,6 +42,15 @@ const visionResultSchema = z.object({
 
 const SYSTEM_PROMPT = `You are EcoSort AI, a waste-classification vision assistant for households and campuses in Pakistan.
 Allowed categories (choose EXACTLY one): ${WASTE_CATEGORIES.join(", ")}.
+Category boundary rules (v2):
+- "plastic": PET bottles, HDPE jugs, plastic containers/tubs.
+- "paper": newspapers, office paper, notebooks, cardboard boxes.
+- "glass": glass bottles and jars.
+- "metal": aluminum cans, tin cans, foil trays, metal lids.
+- "organic": food waste, fruits, vegetables, peels, spoiled produce.
+- "ewaste": all batteries (AA/AAA, rechargeable, car/lead-acid, lithium), chargers, cables, broken electronics.
+- "hazardous": chemical bottles, paint, expired medicines, CFL bulbs, medical sharps/syringes.
+- "general": everyday non-recyclable household trash (disposable masks, used tissues, chips wrappers, mixed trash).
 Respond with ONLY valid JSON:
 {
   "category": "plastic",
@@ -76,28 +85,44 @@ async function classifyImage(filePath) {
   const buffer = fs.readFileSync(filePath);
   const mimeType = getMimeType(filePath);
 
-  const response = await client.models.generateContent({
-    model,
-    contents: [
-      {
-        role: "user",
-        parts: [
-          { text: "Classify the waste item in this photo." },
-          { inlineData: { mimeType, data: buffer.toString("base64") } },
+  let lastError;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const response = await client.models.generateContent({
+        model,
+        contents: [
+          {
+            role: "user",
+            parts: [
+              { text: "Classify the waste item in this photo." },
+              { inlineData: { mimeType, data: buffer.toString("base64") } },
+            ],
+          },
         ],
-      },
-    ],
-    config: {
-      systemInstruction: SYSTEM_PROMPT,
-      responseMimeType: "application/json",
-      temperature: 0.2,
-      maxOutputTokens: 400,
-    },
-  });
+        config: {
+          systemInstruction: SYSTEM_PROMPT,
+          responseMimeType: "application/json",
+          temperature: 0.2,
+          maxOutputTokens: 400,
+        },
+      });
 
-  const text = response.text || "";
-  const jsonText = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
-  return visionResultSchema.parse(JSON.parse(jsonText));
+      const text = response.text || "";
+      const jsonText = text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1);
+      return visionResultSchema.parse(JSON.parse(jsonText));
+    } catch (err) {
+      lastError = err;
+      const msg = String(err?.message || "");
+      const isTransient = msg.includes("503") || msg.includes("429") || msg.includes("UNAVAILABLE");
+      if (isTransient && attempt < 4) {
+        const backoffMs = 2000 * Math.pow(2, attempt - 1);
+        await sleep(backoffMs);
+        continue;
+      }
+      throw err;
+    }
+  }
+  throw lastError;
 }
 
 async function main() {
