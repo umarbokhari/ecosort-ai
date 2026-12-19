@@ -325,10 +325,17 @@ function buildLandMarkers(mesh, uRes, markerTimeRef) {
   return points;
 }
 
-export default function PlanetCanvas({ mode = "hero" }) {
+export default function PlanetCanvas({ mode = "hero", onReady, onProgress }) {
   const canvasRef = useRef(null);
   const modeRef = useRef(mode);
   const lenisRef = useRef(null);
+  const onReadyRef = useRef(onReady);
+  const onProgressRef = useRef(onProgress);
+
+  useEffect(() => {
+    onReadyRef.current = onReady;
+    onProgressRef.current = onProgress;
+  }, [onReady, onProgress]);
 
   // Keep latest mode available inside the WebGL rAF loop without reloading the 3D scene
   useEffect(() => {
@@ -376,6 +383,9 @@ export default function PlanetCanvas({ mode = "hero" }) {
     try {
       renderer = new THREE.WebGL1Renderer({ canvas, antialias: true });
     } catch {
+      // Dismiss loader immediately if WebGL is unavailable on the device
+      onProgressRef.current?.(100);
+      onReadyRef.current?.();
       return undefined;
     }
 
@@ -724,7 +734,7 @@ export default function PlanetCanvas({ mode = "hero" }) {
     const ENTRY_DUR = 1.9;
     const ENTRY_START_Y = -6.5;
 
-    // Load DRACO GLTF Earth + Night Lights
+    // Load DRACO GLTF Earth + Night Lights with progress reporting
     const dracoLoader = new DRACOLoader();
     dracoLoader.setDecoderPath(
       "https://www.gstatic.com/draco/versioned/decoders/1.5.5/"
@@ -733,10 +743,13 @@ export default function PlanetCanvas({ mode = "hero" }) {
     gltfLoader.setCrossOrigin("anonymous");
     gltfLoader.setDRACOLoader(dracoLoader);
 
+    onProgressRef.current?.(10);
+
     gltfLoader.load(
       PLANET_LIGHTS_GLB,
       (lightsGltf) => {
         if (disposed) return;
+        onProgressRef.current?.(35);
         let nightTex = null;
         lightsGltf.scene.traverse((obj) => {
           if (!nightTex && obj.isMesh && obj.material?.map) {
@@ -748,13 +761,18 @@ export default function PlanetCanvas({ mode = "hero" }) {
           PLANET_GLB,
           (planetGltf) => {
             if (disposed) return;
+            onProgressRef.current?.(90);
             let planetMesh = null;
             planetGltf.scene.traverse((obj) => {
               if (!planetMesh && obj.isMesh) {
                 planetMesh = obj;
               }
             });
-            if (!planetMesh) return;
+            if (!planetMesh) {
+              onProgressRef.current?.(100);
+              onReadyRef.current?.();
+              return;
+            }
 
             planetMesh.geometry.computeBoundingSphere();
             const radius = planetMesh.geometry.boundingSphere?.radius || 1;
@@ -855,13 +873,38 @@ export default function PlanetCanvas({ mode = "hero" }) {
 
             cloudGroup.visible = true;
             planetLoaded = true;
+            onProgressRef.current?.(100);
+            // Wait one animation frame so shaders compile and first Earth frame draws before fading loader
+            requestAnimationFrame(() => {
+              if (!disposed) onReadyRef.current?.();
+            });
           },
-          undefined,
-          () => {}
+          (xhr) => {
+            if (!disposed && xhr.total > 0) {
+              const pct = Math.min(88, 35 + Math.round((xhr.loaded / xhr.total) * 53));
+              onProgressRef.current?.(pct);
+            }
+          },
+          () => {
+            if (!disposed) {
+              onProgressRef.current?.(100);
+              onReadyRef.current?.();
+            }
+          }
         );
       },
-      undefined,
-      () => {}
+      (xhr) => {
+        if (!disposed && xhr.total > 0) {
+          const pct = Math.min(34, 10 + Math.round((xhr.loaded / xhr.total) * 24));
+          onProgressRef.current?.(pct);
+        }
+      },
+      () => {
+        if (!disposed) {
+          onProgressRef.current?.(100);
+          onReadyRef.current?.();
+        }
+      }
     );
 
     // Scroll choreography state

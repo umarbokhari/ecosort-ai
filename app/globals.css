@@ -340,8 +340,39 @@ select option {
   color: #f3f6ff;
 }
 
+/* Orbital splash loader rings */
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.orbit-spin-slow {
+  animation: orbitSpin 2.4s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbitSpinReverse 1.6s linear infinite;
+}
+
 /* Respect reduced motion accessibility preference */
 @media (prefers-reduced-motion: reduce) {
+  .orbit-spin-slow,
+  .orbit-spin-reverse {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }
