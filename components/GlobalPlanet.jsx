@@ -81,21 +81,13 @@ export default function GlobalPlanet() {
             <span>ECOSORT AI</span>
           </div>
 
-          {/* Status label */}
-          <p className="mt-2.5 text-xs font-medium tracking-[0.14em] text-[#9aa6c4] uppercase">
-            {progress >= 100 ? "Entering Orbit..." : "Loading 3D Earth..."}
-          </p>
-
           {/* Thin mint progress bar */}
-          <div className="mt-5 h-1 w-52 overflow-hidden rounded-full bg-white/10">
+          <div className="mt-5 h-1 w-44 overflow-hidden rounded-full bg-white/10">
             <div
               className="h-full rounded-full bg-gradient-to-r from-[#3a6cff] via-[#2fd38a] to-[#5df0a8] transition-all duration-300 ease-out"
               style={{ width: `${progress}%` }}
             />
           </div>
-          <span className="mt-2 font-mono text-[11px] text-[#6b7796]">
-            {progress}%
-          </span>
         </div>
       )}
     </>
