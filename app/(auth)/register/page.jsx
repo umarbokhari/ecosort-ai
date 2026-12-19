@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2 } from "lucide-react";
+import { Leaf, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -62,7 +62,7 @@ export default function RegisterPage() {
       <Card className="w-full border-[rgba(150,175,230,0.22)] bg-[rgba(12,18,38,0.72)]">
           <CardHeader className="text-center">
             <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-xl border border-[#5df0a8]/25 bg-[#5df0a8]/12 text-[#5df0a8]">
-              <span className="text-lg">▲</span>
+              <Leaf className="h-5 w-5" aria-hidden="true" />
             </div>
             <CardTitle className="text-2xl">Create your account</CardTitle>
             <CardDescription>

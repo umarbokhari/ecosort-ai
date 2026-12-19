@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { Leaf } from "lucide-react";
 import PlanetCanvas from "@/components/PlanetCanvas";
 
 /**
@@ -70,9 +71,9 @@ export default function GlobalPlanet() {
             <div className="orbit-spin-slow absolute inset-0 rounded-full border border-[rgba(150,175,230,0.22)] border-t-[#5df0a8] border-r-[#3a6cff]/70" />
             {/* Inner counter-rotating ring */}
             <div className="orbit-spin-reverse absolute inset-3 rounded-full border border-[rgba(150,175,230,0.16)] border-b-[#5df0a8]/80" />
-            {/* Glowing core */}
+            {/* Glowing leaf core */}
             <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#5df0a8]/35 bg-[#5df0a8]/12 shadow-[0_0_32px_rgba(93,240,168,0.45)]">
-              <span className="-translate-y-px text-lg text-[#5df0a8]">▲</span>
+              <Leaf className="h-6 w-6 text-[#5df0a8]" aria-hidden="true" />
             </div>
           </div>
 

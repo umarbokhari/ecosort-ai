@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { Leaf } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UI_TEXT } from "@/lib/i18n";
 
@@ -445,7 +446,7 @@ export default function LandingClient({ isLoggedIn = false }) {
           <footer className="mt-[clamp(64px,9vw,110px)] flex flex-col justify-between gap-12 border-t border-[rgba(150,175,230,0.12)] pt-12 sm:flex-row sm:flex-wrap">
             <div className="max-w-xs">
               <div className="inline-flex items-center gap-2.5 text-[18px] font-extrabold tracking-[0.16em] text-[#f3f6ff] uppercase">
-                <span className="-translate-y-px text-sm text-[#5df0a8]">▲</span>
+                <Leaf className="h-5 w-5 text-[#5df0a8]" aria-hidden="true" />
                 <span>ECOSORT AI</span>
               </div>
               <p className="mt-3 text-sm leading-relaxed text-[#9aa6c4]">
